@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéStats - Les Légendaires par Génération</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="min-h-screen flex flex-col bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="w-full py-6 px-4 md:px-8 bg-white/80 backdrop-blur-md fixed top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-2 group">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6 text-gray-600 group-hover:text-yellow-500 transition-colors" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span class="font-semibold text-gray-600 group-hover:text-yellow-500 transition-colors">Retour</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-bold tracking-tight text-gray-900">Poké<span
+                        class="text-red-500">Stats</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu -->
+    <main class="grow-0 pt-32 pb-20 px-4 md:px-8">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12">
+
+            <div class="text-center mb-10">
+                <div
+                    class="inline-flex items-center justify-center w-16 h-16 bg-yellow-100 text-yellow-500 rounded-full mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Légendaires par Génération</h1>
+                <p class="text-gray-500 max-w-2xl mx-auto">
+                    Découvrez la proportion de Pokémon légendaires pour chaque génération. <br>
+                    <span class="font-semibold text-yellow-600">Cliquez sur une barre pour révéler leurs noms !</span>
+                </p>
+            </div>
+
+            <!-- Graphique -->
+            <div id="chart-container" class="relative w-full flex justify-center items-center overflow-x-auto"></div>
+
+            <!-- Zone d'affichage des noms (cachée par défaut) -->
+            <div id="legendary-details" class="mt-12 hidden">
+                <div class="border-t border-gray-100 pt-8">
+                    <h2 id="details-title" class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                        <!-- Rempli en JS -->
+                    </h2>
+                    <div id="details-grid" class="flex gap-3 overflow-x-auto items-start pb-4">
+                        <!-- Les badges des noms de pokémon seront injectés ici -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../js/legendaires.js"></script>
+</body>
+
+</html>
