@@ -1,0 +1,366 @@
+date,annee,mois,code_pays,pays,lat,lon,tournoi,type,joueurs
+2019-02-23,2019,2019-02,FR,France,46.6,2.2,Special Event Cannes,Special Event,240
+2019-03-09,2019,2019-03,CA,Canada,56.1,-106.3,Regional Toronto,Regional,358
+2019-03-16,2019,2019-03,AU,Australie,-25.3,133.8,Regional Perth,Regional,81
+2019-03-16,2019,2019-03,CL,Chili,-35.7,-71.5,Special Event Chile #3,Special Event,194
+2019-03-16,2019,2019-03,US,États-Unis,39.8,-98.6,"Regional Greensboro, NC",Regional,389
+2019-03-23,2019,2019-03,BR,Brésil,-14.2,-51.9,Regional Fortaleza,Regional,233
+2019-03-23,2019,2019-03,IT,Italie,41.9,12.6,Special Event Bolzano,Special Event,126
+2019-03-23,2019,2019-03,SV,Salvador,13.8,-88.9,Special Event El Salvador,Special Event,32
+2019-03-30,2019,2019-03,ID,Indonésie,-0.8,113.9,Special Event Jakarta,Special Event,45
+2019-04-06,2019,2019-04,AR,Argentine,-38.4,-63.6,Special Event Argentina #2,Special Event,55
+2019-04-06,2019,2019-04,US,États-Unis,39.8,-98.6,"Regional Denver, CO",Regional,640
+2019-04-13,2019,2019-04,GT,Guatemala,15.8,-90.2,Special Event Guatemala,Special Event,31
+2019-04-13,2019,2019-04,PE,Pérou,-9.2,-75.0,Special Event Peru #2,Special Event,58
+2019-04-13,2019,2019-04,PH,Philippines,12.9,121.8,Special Event Manila,Special Event,88
+2019-04-14,2019,2019-04,JP,Japon,36.2,138.3,Champions League Kyoto,Champions League,1489
+2019-04-20,2019,2019-04,US,États-Unis,39.8,-98.6,"Regional Daytona Beach, FL",Regional,367
+2019-04-26,2019,2019-04,DE,Allemagne,51.2,10.4,"EUIC 2019, Berlin",International,831
+2019-05-04,2019,2019-05,KR,Corée du Sud,35.9,127.8,Korean League Season 3,League,125
+2019-05-04,2019,2019-05,US,États-Unis,39.8,-98.6,"Regional Hartford, CT",Regional,362
+2019-05-11,2019,2019-05,GB,Royaume-Uni,54.0,-2.0,Regional Bristol,Regional,381
+2019-05-11,2019,2019-05,MY,Malaisie,4.2,102.0,Malaysia Regionals,Regional,316
+2019-05-12,2019,2019-05,CO,Colombie,4.6,-74.3,Special Event Colombia,Special Event,22
+2019-05-12,2019,2019-05,MX,Mexique,23.6,-102.6,Special Event Cancun,Special Event,39
+2019-05-12,2019,2019-05,PA,Panama,8.5,-80.8,Special Event Panama,Special Event,25
+2019-05-18,2019,2019-05,AU,Australie,-25.3,133.8,Regional Sydney,Regional,148
+2019-05-18,2019,2019-05,BR,Brésil,-14.2,-51.9,Regional Sao Paulo,Regional,501
+2019-05-18,2019,2019-05,US,États-Unis,39.8,-98.6,"Regional Santa Clara, CA",Regional,470
+2019-05-18,2019,2019-05,ZA,Afrique du Sud,-30.6,22.9,Special Event Johannesburg,Special Event,38
+2019-05-25,2019,2019-05,SG,Singapour,1.35,103.8,Special Event Singapore,Special Event,75
+2019-06-01,2019,2019-06,US,États-Unis,39.8,-98.6,"Regional Madison, WI",Regional,585
+2019-06-08,2019,2019-06,CL,Chili,-35.7,-71.5,Regional Santiago,Regional,333
+2019-06-08,2019,2019-06,KR,Corée du Sud,35.9,127.8,Korean League Final Season,League,126
+2019-06-08,2019,2019-06,TH,Thaïlande,15.9,100.9,Special Event Bangkok,Special Event,49
+2019-06-14,2019,2019-06,US,États-Unis,39.8,-98.6,Origins Open,Special Event,126
+2019-06-15,2019,2019-06,NZ,Nouvelle-Zélande,-40.9,174.9,Special Event Auckland,Special Event,31
+2019-06-15,2019,2019-06,SE,Suède,60.1,18.6,Regional Jonkoping,Regional,108
+2019-06-15,2019,2019-06,ZA,Afrique du Sud,-30.6,22.9,Special Event Cape Town,Special Event,27
+2019-06-21,2019,2019-06,US,États-Unis,39.8,-98.6,"NAIC 2019, Columbus",International,1121
+2019-08-17,2019,2019-08,US,États-Unis,39.8,-98.6,DC Open Flight 1,Special Event,599
+2019-08-17,2019,2019-08,US,États-Unis,39.8,-98.6,DC Open Flight 2,Special Event,624
+2019-08-17,2019,2019-08,US,États-Unis,39.8,-98.6,World Championships 2019,Worlds,118
+2019-08-31,2019,2019-08,AU,Australie,-25.3,133.8,Special Event Melbourne,Special Event,127
+2019-09-07,2019,2019-09,GB,Royaume-Uni,54.0,-2.0,Regional Sheffield,Regional,572
+2019-09-22,2019,2019-09,JP,Japon,36.2,138.3,CL Tokyo Extra,Champions League,435
+2019-09-22,2019,2019-09,JP,Japon,36.2,138.3,Champions League Tokyo,Champions League,1600
+2019-09-28,2019,2019-09,BR,Brésil,-14.2,-51.9,Special Event Campinas,Special Event,158
+2019-09-28,2019,2019-09,DE,Allemagne,51.2,10.4,Regional Cologne,Regional,726
+2019-09-28,2019,2019-09,US,États-Unis,39.8,-98.6,"Regional Atlantic City, NJ",Regional,762
+2019-10-12,2019,2019-10,CL,Chili,-35.7,-71.5,Special Event Santiago,Special Event,204
+2019-10-12,2019,2019-10,US,États-Unis,39.8,-98.6,"Regional Knoxville, TN",Regional,778
+2019-11-02,2019,2019-11,FR,France,46.6,2.2,Special Event Paris,Special Event,348
+2019-11-02,2019,2019-11,US,États-Unis,39.8,-98.6,"Regional Richmond, VA",Regional,405
+2019-11-09,2019,2019-11,US,États-Unis,39.8,-98.6,"Regional Portland, OR",Regional,458
+2019-11-15,2019,2019-11,BR,Brésil,-14.2,-51.9,"LAIC 2019–20, São Paulo",International,756
+2019-11-30,2019,2019-11,US,États-Unis,39.8,-98.6,"Regional Daytona Beach, FL",Regional,464
+2019-12-07,2019,2019-12,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,152
+2019-12-07,2019,2019-12,SG,Singapour,1.35,103.8,Special Event Singapore,Special Event,122
+2019-12-07,2019,2019-12,US,États-Unis,39.8,-98.6,"Regional San Diego, CA",Regional,580
+2019-12-14,2019,2019-12,CL,Chili,-35.7,-71.5,Special Event Iquique,Special Event,102
+2019-12-14,2019,2019-12,KR,Corée du Sud,35.9,127.8,Korean League Season 1,League,137
+2019-12-21,2019,2019-12,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,1377
+2019-12-21,2019,2019-12,MY,Malaisie,4.2,102.0,Regional Kuala Lumpur,Regional,282
+2020-01-11,2020,2020-01,DE,Allemagne,51.2,10.4,Regional Bochum,Regional,659
+2020-01-18,2020,2020-01,US,États-Unis,39.8,-98.6,"Regional Dallas, TX",Regional,756
+2020-01-25,2020,2020-01,BR,Brésil,-14.2,-51.9,Regional Sao Paulo,Regional,450
+2020-02-08,2020,2020-02,AR,Argentine,-38.4,-63.6,Special Event Buenos Aires,Special Event,73
+2020-02-15,2020,2020-02,BR,Brésil,-14.2,-51.9,Special Event Guaíba,Special Event,54
+2020-02-15,2020,2020-02,CR,Costa Rica,9.7,-83.8,Special Event Costa Rica,Special Event,52
+2020-02-15,2020,2020-02,PE,Pérou,-9.2,-75.0,Special Event Lima,Special Event,40
+2020-02-21,2020,2020-02,AU,Australie,-25.3,133.8,"OCIC 2020, Melbourne",International,407
+2020-02-29,2020,2020-02,PR,Porto Rico,18.2,-66.6,Special Event Puerto Rico,Special Event,76
+2020-02-29,2020,2020-02,US,États-Unis,39.8,-98.6,"Regional Collinsville, IL",Regional,640
+2020-03-07,2020,2020-03,SE,Suède,60.1,18.6,Regional Malmö,Regional,298
+2020-03-14,2020,2020-03,AU,Australie,-25.3,133.8,Regional Perth,Regional,59
+2020-03-14,2020,2020-03,CL,Chili,-35.7,-71.5,Special Event Santiago,Special Event,190
+2020-03-14,2020,2020-03,GT,Guatemala,15.8,-90.2,Special Event Guatemala,Special Event,18
+2020-04-18,2020,2020-04,ONLINE,En ligne,,,Limitless Online Series - Qualifier #1,Online,945
+2020-05-02,2020,2020-05,ONLINE,En ligne,,,Limitless Online Series - Qualifier #2,Online,940
+2020-05-16,2020,2020-05,ONLINE,En ligne,,,Limitless Online Series - Qualifier #3,Online,1158
+2020-05-30,2020,2020-05,ONLINE,En ligne,,,Limitless Online Series - Qualifier #4,Online,1303
+2020-06-13,2020,2020-06,ONLINE,En ligne,,,Limitless Invitational 2020,Online,16
+2020-06-13,2020,2020-06,ONLINE,En ligne,,,Players Cup Kickoff Invitational,Online,8
+2020-08-23,2020,2020-08,ONLINE,En ligne,,,Pokémon Online Global Championships,Online,256
+2020-08-29,2020,2020-08,ONLINE,En ligne,,,Players Cup Finals,Online,16
+2020-10-03,2020,2020-10,JP,Japon,36.2,138.3,Champions League Yokohama,Champions League,1500
+2020-12-11,2020,2020-12,ONLINE,En ligne,,,Players Cup II Global Finals,Online,16
+2021-03-13,2021,2021-03,TW,Taïwan,23.7,121.0,Taiwan Regional League Kaohsiung,League,1995
+2021-03-27,2021,2021-03,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,1418
+2021-03-27,2021,2021-03,JP,Japon,36.2,138.3,Champions League Aichi Expanded,Champions League,310
+2021-04-23,2021,2021-04,ONLINE,En ligne,,,Players Cup III Global Finals,Online,16
+2021-07-30,2021,2021-07,ONLINE,En ligne,,,Players Cup IV Global Finals,Online,15
+2022-03-12,2022,2022-03,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,150
+2022-03-19,2022,2022-03,US,États-Unis,39.8,-98.6,"Regional Salt Lake City, UT",Regional,627
+2022-03-26,2022,2022-03,GB,Royaume-Uni,54.0,-2.0,Regional Liverpool,Regional,373
+2022-04-02,2022,2022-04,BR,Brésil,-14.2,-51.9,Regional São Paulo,Regional,301
+2022-04-22,2022,2022-04,DE,Allemagne,51.2,10.4,"EUIC 2022, Frankfurt",International,618
+2022-05-07,2022,2022-05,BR,Brésil,-14.2,-51.9,Regional Joinville,Regional,222
+2022-05-07,2022,2022-05,ES,Espagne,40.5,-3.7,Special Event Bilbao,Special Event,276
+2022-05-07,2022,2022-05,US,États-Unis,39.8,-98.6,"Regional Indianapolis, IN",Regional,1017
+2022-05-21,2022,2022-05,AU,Australie,-25.3,133.8,Regional Perth,Regional,85
+2022-05-21,2022,2022-05,FR,France,46.6,2.2,Regional Lille,Regional,368
+2022-05-21,2022,2022-05,US,États-Unis,39.8,-98.6,"Regional Secaucus, NJ",Regional,497
+2022-05-28,2022,2022-05,CA,Canada,56.1,-106.3,"Regional Vancouver, BC",Regional,348
+2022-05-28,2022,2022-05,DE,Allemagne,51.2,10.4,Regional Bremen,Regional,483
+2022-06-04,2022,2022-06,CL,Chili,-35.7,-71.5,Regional Santiago,Regional,382
+2022-06-04,2022,2022-06,IT,Italie,41.9,12.6,Special Event Milan,Special Event,230
+2022-06-11,2022,2022-06,AU,Australie,-25.3,133.8,Regional Melbourne,Regional,195
+2022-06-11,2022,2022-06,JP,Japon,36.2,138.3,Japan Championships 2022,National,1718
+2022-06-18,2022,2022-06,US,États-Unis,39.8,-98.6,"Regional Milwaukee, WI",Regional,685
+2022-06-24,2022,2022-06,US,États-Unis,39.8,-98.6,"NAIC 2022, Columbus",International,1155
+2022-08-18,2022,2022-08,GB,Royaume-Uni,54.0,-2.0,World Championships 2022,Worlds,210
+2022-08-20,2022,2022-08,GB,Royaume-Uni,54.0,-2.0,London Open Blue,Special Event,551
+2022-08-20,2022,2022-08,GB,Royaume-Uni,54.0,-2.0,London Open Yellow,Special Event,552
+2022-09-17,2022,2022-09,BR,Brésil,-14.2,-51.9,Regional Porto Alegre,Regional,253
+2022-09-17,2022,2022-09,ES,Espagne,40.5,-3.7,Special Event Bilbao,Special Event,292
+2022-09-17,2022,2022-09,JP,Japon,36.2,138.3,Champions League Yokohama,Champions League,3166
+2022-09-17,2022,2022-09,SG,Singapour,1.35,103.8,Singapore Regional League,League,130
+2022-09-17,2022,2022-09,US,États-Unis,39.8,-98.6,"Regional Baltimore, MD",Regional,1088
+2022-10-01,2022,2022-10,US,États-Unis,39.8,-98.6,"Regional Peoria, IL",Regional,1084
+2022-10-15,2022,2022-10,US,États-Unis,39.8,-98.6,"Regional Salt Lake City, UT",Regional,837
+2022-10-22,2022,2022-10,FR,France,46.6,2.2,Regional Lille,Regional,573
+2022-10-29,2022,2022-10,ID,Indonésie,-0.8,113.9,Indonesia Regional League,League,221
+2022-10-29,2022,2022-10,MY,Malaisie,4.2,102.0,Malaysia Regional League,League,124
+2022-11-12,2022,2022-11,PL,Pologne,51.9,19.1,Regional Warsaw,Regional,722
+2022-11-25,2022,2022-11,BR,Brésil,-14.2,-51.9,"LAIC 2022–23, São Paulo",International,976
+2022-12-03,2022,2022-12,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,182
+2022-12-03,2022,2022-12,CA,Canada,56.1,-106.3,"Regional Toronto, ON",Regional,1061
+2022-12-03,2022,2022-12,DE,Allemagne,51.2,10.4,Regional Stuttgart,Regional,745
+2022-12-10,2022,2022-12,JP,Japon,36.2,138.3,Champions League Kyoto,Champions League,2843
+2022-12-17,2022,2022-12,ID,Indonésie,-0.8,113.9,Indonesia Regional League #2,League,230
+2022-12-17,2022,2022-12,SG,Singapour,1.35,103.8,Asia EN Open 2022,Special Event,193
+2022-12-17,2022,2022-12,US,États-Unis,39.8,-98.6,"Regional Arlington, TX",Regional,1224
+2023-01-07,2023,2023-01,US,États-Unis,39.8,-98.6,"Regional San Diego, CA",Regional,846
+2023-01-21,2023,2023-01,GB,Royaume-Uni,54.0,-2.0,Regional Liverpool,Regional,761
+2023-02-04,2023,2023-02,US,États-Unis,39.8,-98.6,"Regional Orlando, FL",Regional,1485
+2023-02-17,2023,2023-02,AU,Australie,-25.3,133.8,"OCIC 2023, Melbourne",International,528
+2023-02-25,2023,2023-02,DE,Allemagne,51.2,10.4,Regional Bochum,Regional,767
+2023-02-25,2023,2023-02,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,3140
+2023-02-25,2023,2023-02,US,États-Unis,39.8,-98.6,"Regional Knoxville, TN",Regional,1139
+2023-03-04,2023,2023-03,AU,Australie,-25.3,133.8,Regional Perth,Regional,96
+2023-03-11,2023,2023-03,BR,Brésil,-14.2,-51.9,Regional Natal,Regional,263
+2023-03-11,2023,2023-03,CA,Canada,56.1,-106.3,"Regional Vancouver, BC",Regional,526
+2023-03-18,2023,2023-03,NL,Pays-Bas,52.1,5.3,Special Event Utrecht,Special Event,694
+2023-03-18,2023,2023-03,TH,Thaïlande,15.9,100.9,Regional League Bangkok,League,495
+2023-03-25,2023,2023-03,US,États-Unis,39.8,-98.6,"Regional Charlotte, NC",Regional,1170
+2023-04-01,2023,2023-04,AU,Australie,-25.3,133.8,Regional Sydney,Regional,242
+2023-04-01,2023,2023-04,JP,Japon,36.2,138.3,Champions League Miyagi,Champions League,2488
+2023-04-01,2023,2023-04,US,États-Unis,39.8,-98.6,"Regional Fort Wayne, IN",Regional,1154
+2023-04-02,2023,2023-04,PH,Philippines,12.9,121.8,Philippines Regional League,League,103
+2023-04-08,2023,2023-04,ID,Indonésie,-0.8,113.9,Regional League Surabaya,League,187
+2023-04-14,2023,2023-04,GB,Royaume-Uni,54.0,-2.0,"EUIC 2023, London",International,1525
+2023-04-15,2023,2023-04,GB,Royaume-Uni,54.0,-2.0,London Cup,Special Event,338
+2023-04-29,2023,2023-04,MY,Malaisie,4.2,102.0,Malaysia Regional League,League,177
+2023-05-06,2023,2023-05,BR,Brésil,-14.2,-51.9,Regional São Paulo,Regional,765
+2023-05-06,2023,2023-05,JP,Japon,36.2,138.3,Champions League Niigata,Champions League,2748
+2023-05-06,2023,2023-05,SG,Singapour,1.35,103.8,Singapore Regional League,League,189
+2023-05-06,2023,2023-05,US,États-Unis,39.8,-98.6,"Regional Portland, OR",Regional,1088
+2023-05-13,2023,2023-05,ID,Indonésie,-0.8,113.9,Indonesia Championships 2023,National,335
+2023-05-13,2023,2023-05,PH,Philippines,12.9,121.8,Philippines Championships 2023,National,133
+2023-05-14,2023,2023-05,CO,Colombie,4.6,-74.3,Special Event Bogotá,Special Event,76
+2023-05-20,2023,2023-05,AR,Argentine,-38.4,-63.6,Special Event Buenos Aires,Special Event,114
+2023-05-20,2023,2023-05,SE,Suède,60.1,18.6,Regional Malmö,Regional,473
+2023-05-20,2023,2023-05,US,États-Unis,39.8,-98.6,"Regional Hartford, CT",Regional,1059
+2023-05-27,2023,2023-05,PE,Pérou,-9.2,-75.0,Special Event Lima,Special Event,123
+2023-06-03,2023,2023-06,CL,Chili,-35.7,-71.5,Regional Santiago,Regional,729
+2023-06-03,2023,2023-06,IT,Italie,41.9,12.6,Special Event Turin,Special Event,544
+2023-06-03,2023,2023-06,US,États-Unis,39.8,-98.6,"Regional Milwaukee, WI",Regional,1112
+2023-06-10,2023,2023-06,JP,Japon,36.2,138.3,Japan Championships 2023,National,1963
+2023-06-10,2023,2023-06,MY,Malaisie,4.2,102.0,Malaysia Championships 2023,National,270
+2023-06-10,2023,2023-06,US,États-Unis,39.8,-98.6,"Regional Fresno, CA",Regional,903
+2023-06-10,2023,2023-06,ZA,Afrique du Sud,-30.6,22.9,Special Event Johannesburg,Special Event,82
+2023-06-17,2023,2023-06,SG,Singapour,1.35,103.8,Singapore Championships 2023,National,212
+2023-06-17,2023,2023-06,ZA,Afrique du Sud,-30.6,22.9,Special Event Cape Town,Special Event,52
+2023-06-24,2023,2023-06,PR,Porto Rico,18.2,-66.6,Special Event Puerto Rico,Special Event,127
+2023-06-29,2023,2023-06,US,États-Unis,39.8,-98.6,"NAIC 2023, Columbus",International,1897
+2023-07-22,2023,2023-07,MY,Malaisie,4.2,102.0,Asia EN Open 2023 Summer,Special Event,322
+2023-08-11,2023,2023-08,JP,Japon,36.2,138.3,World Championships 2023,Worlds,170
+2023-09-09,2023,2023-09,JP,Japon,36.2,138.3,Champions League Yokohama,Champions League,3102
+2023-09-09,2023,2023-09,US,États-Unis,39.8,-98.6,"Regional Pittsburgh, PA",Regional,1778
+2023-09-16,2023,2023-09,ES,Espagne,40.5,-3.7,Special Event Barcelona,Special Event,577
+2023-09-23,2023,2023-09,BR,Brésil,-14.2,-51.9,Regional Curitiba,Regional,379
+2023-10-07,2023,2023-10,MY,Malaisie,4.2,102.0,Malaysia Regional League,League,367
+2023-10-07,2023,2023-10,US,États-Unis,39.8,-98.6,"Regional Peoria, IL",Regional,1703
+2023-10-14,2023,2023-10,US,États-Unis,39.8,-98.6,"Regional Sacramento, CA",Regional,1427
+2023-10-21,2023,2023-10,FR,France,46.6,2.2,Regional Lille,Regional,855
+2023-10-28,2023,2023-10,CA,Canada,56.1,-106.3,Regional Toronto,Regional,1543
+2023-11-11,2023,2023-11,SG,Singapour,1.35,103.8,Singapore Regional League,League,235
+2023-11-11,2023,2023-11,TH,Thaïlande,15.9,100.9,Thailand Regional League,League,475
+2023-11-17,2023,2023-11,BR,Brésil,-14.2,-51.9,"LAIC 2023–24, São Paulo",International,1263
+2023-11-18,2023,2023-11,ID,Indonésie,-0.8,113.9,Indonesia Regional League,League,420
+2023-11-18,2023,2023-11,PH,Philippines,12.9,121.8,Philippines Regional League,League,197
+2023-11-25,2023,2023-11,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,388
+2023-11-25,2023,2023-11,PL,Pologne,51.9,19.1,Regional Gdańsk,Regional,997
+2023-12-02,2023,2023-12,MY,Malaisie,4.2,102.0,Malaysia Regional League Vol.2,League,350
+2023-12-09,2023,2023-12,DE,Allemagne,51.2,10.4,Regional Stuttgart,Regional,982
+2023-12-16,2023,2023-12,US,États-Unis,39.8,-98.6,"Regional San Antonio, TX",Regional,1985
+2023-12-23,2023,2023-12,JP,Japon,36.2,138.3,Champions League Kyoto,Champions League,2800
+2023-12-30,2023,2023-12,KR,Corée du Sud,35.9,127.8,Korean League Season 1,League,350
+2024-01-06,2024,2024-01,US,États-Unis,39.8,-98.6,"Regional Portland, OR",Regional,1498
+2024-01-20,2024,2024-01,US,États-Unis,39.8,-98.6,"Regional Charlotte, NC",Regional,2133
+2024-01-27,2024,2024-01,GB,Royaume-Uni,54.0,-2.0,Regional Liverpool,Regional,1518
+2024-02-03,2024,2024-02,AU,Australie,-25.3,133.8,Regional Melbourne,Regional,531
+2024-02-03,2024,2024-02,SG,Singapour,1.35,103.8,Singapore Regional League Vol.2,League,308
+2024-02-03,2024,2024-02,US,États-Unis,39.8,-98.6,"Regional Knoxville, TN",Regional,1367
+2024-02-10,2024,2024-02,DE,Allemagne,51.2,10.4,Regional Dortmund,Regional,1348
+2024-02-17,2024,2024-02,JP,Japon,36.2,138.3,Champions League Fukuoka,Champions League,2655
+2024-02-17,2024,2024-02,KR,Corée du Sud,35.9,127.8,Korean League Season 2,League,255
+2024-02-24,2024,2024-02,ID,Indonésie,-0.8,113.9,Indonesia Regional League Vol.2,League,371
+2024-02-24,2024,2024-02,PH,Philippines,12.9,121.8,Philippines Regional League Vol.2,League,244
+2024-03-02,2024,2024-03,NL,Pays-Bas,52.1,5.3,Special Event Utrecht,Special Event,860
+2024-03-09,2024,2024-03,BR,Brésil,-14.2,-51.9,Regional Goiânia,Regional,536
+2024-03-23,2024,2024-03,CA,Canada,56.1,-106.3,Regional Vancouver,Regional,985
+2024-03-23,2024,2024-03,TH,Thaïlande,15.9,100.9,Thailand Regional League Vol.3,League,380
+2024-03-30,2024,2024-03,MY,Malaisie,4.2,102.0,Malaysia Regional League Vol.3,League,516
+2024-04-05,2024,2024-04,GB,Royaume-Uni,54.0,-2.0,"EUIC 2024, London",International,2605
+2024-04-06,2024,2024-04,KR,Corée du Sud,35.9,127.8,Korean League Season 3,League,273
+2024-04-06,2024,2024-04,PH,Philippines,12.9,121.8,Philippines Regional League Vol.3,League,243
+2024-04-13,2024,2024-04,AU,Australie,-25.3,133.8,Regional Perth,Regional,257
+2024-04-13,2024,2024-04,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,2931
+2024-04-13,2024,2024-04,SG,Singapour,1.35,103.8,Singapore Regional League Vol.3,League,342
+2024-04-13,2024,2024-04,US,États-Unis,39.8,-98.6,"Regional Orlando, FL",Regional,2369
+2024-04-14,2024,2024-04,JP,Japon,36.2,138.3,Champions League Aichi Expanded,Champions League,705
+2024-04-20,2024,2024-04,BR,Brésil,-14.2,-51.9,Regional São Paulo,Regional,1142
+2024-04-20,2024,2024-04,ID,Indonésie,-0.8,113.9,Indonesia Regional League Vol.3,League,143
+2024-05-04,2024,2024-05,AR,Argentine,-38.4,-63.6,Special Event Buenos Aires,Special Event,160
+2024-05-04,2024,2024-05,JP,Japon,36.2,138.3,Champions League Sapporo,Champions League,2744
+2024-05-04,2024,2024-05,US,États-Unis,39.8,-98.6,"Regional Indianapolis, IN",Regional,2342
+2024-05-05,2024,2024-05,KR,Corée du Sud,35.9,127.8,Korean League Final Season,League,351
+2024-05-11,2024,2024-05,PR,Porto Rico,18.2,-66.6,Special Event Puerto Rico,Special Event,180
+2024-05-11,2024,2024-05,SE,Suède,60.1,18.6,Regional Stockholm,Regional,675
+2024-05-11,2024,2024-05,TH,Thaïlande,15.9,100.9,Thailand Championships 2024,National,561
+2024-05-12,2024,2024-05,CO,Colombie,4.6,-74.3,Special Event Bogotá,Special Event,130
+2024-05-18,2024,2024-05,CL,Chili,-35.7,-71.5,Regional Santiago,Regional,892
+2024-05-18,2024,2024-05,SG,Singapour,1.35,103.8,Singapore Championships 2024,National,343
+2024-05-25,2024,2024-05,MX,Mexique,23.6,-102.6,Special Event Mexico City,Special Event,252
+2024-05-25,2024,2024-05,PE,Pérou,-9.2,-75.0,Special Event Lima,Special Event,145
+2024-05-25,2024,2024-05,PH,Philippines,12.9,121.8,Philippines Championships 2024,National,336
+2024-05-25,2024,2024-05,US,États-Unis,39.8,-98.6,"Regional Los Angeles, CA",Regional,2073
+2024-05-25,2024,2024-05,ZA,Afrique du Sud,-30.6,22.9,Special Event Johannesburg,Special Event,80
+2024-06-01,2024,2024-06,ID,Indonésie,-0.8,113.9,Indonesia Championships 2024,National,479
+2024-06-01,2024,2024-06,IT,Italie,41.9,12.6,Special Event Bologna,Special Event,1008
+2024-06-01,2024,2024-06,JP,Japon,36.2,138.3,Japan Championships 2024,National,2078
+2024-06-01,2024,2024-06,ZA,Afrique du Sud,-30.6,22.9,Special Event Cape Town,Special Event,51
+2024-06-07,2024,2024-06,US,États-Unis,39.8,-98.6,"NAIC 2024, New Orleans",International,2692
+2024-06-29,2024,2024-06,MY,Malaisie,4.2,102.0,Malaysia Championships 2024,National,702
+2024-08-16,2024,2024-08,US,États-Unis,39.8,-98.6,World Championships 2024,Worlds,1147
+2024-09-14,2024,2024-09,US,États-Unis,39.8,-98.6,"Regional Baltimore, MD",Regional,2307
+2024-09-22,2024,2024-09,JP,Japon,36.2,138.3,Champions League Tokyo,Champions League,4893
+2024-09-28,2024,2024-09,BR,Brésil,-14.2,-51.9,Regional Joinville,Regional,578
+2024-09-28,2024,2024-09,DE,Allemagne,51.2,10.4,Regional Dortmund,Regional,1815
+2024-10-05,2024,2024-10,PE,Pérou,-9.2,-75.0,Special Event Lima,Special Event,308
+2024-10-12,2024,2024-10,US,États-Unis,39.8,-98.6,"Regional Louisville, KY",Regional,1938
+2024-10-19,2024,2024-10,FR,France,46.6,2.2,Regional Lille,Regional,1311
+2024-10-19,2024,2024-10,TH,Thaïlande,15.9,100.9,Thailand Premier Ball League,League,461
+2024-10-26,2024,2024-10,PH,Philippines,12.9,121.8,Philippines Premier Ball League,League,305
+2024-11-02,2024,2024-11,KR,Corée du Sud,35.9,127.8,Korean League Season 1,League,307
+2024-11-02,2024,2024-11,PL,Pologne,51.9,19.1,Regional Gdańsk,Regional,1372
+2024-11-02,2024,2024-11,SG,Singapour,1.35,103.8,Singapore Premier Ball League,League,409
+2024-11-09,2024,2024-11,AR,Argentine,-38.4,-63.6,Special Event Buenos Aires,Special Event,275
+2024-11-15,2024,2024-11,BR,Brésil,-14.2,-51.9,"LAIC 2024–25, São Paulo",International,1810
+2024-11-16,2024,2024-11,ID,Indonésie,-0.8,113.9,Indonesia Premier Ball League,League,447
+2024-11-23,2024,2024-11,US,États-Unis,39.8,-98.6,"Regional Sacramento, CA",Regional,1705
+2024-11-30,2024,2024-11,DE,Allemagne,51.2,10.4,Regional Stuttgart,Regional,1702
+2024-12-07,2024,2024-12,AU,Australie,-25.3,133.8,Regional Perth,Regional,318
+2024-12-07,2024,2024-12,CO,Colombie,4.6,-74.3,Special Event Bogotá,Special Event,215
+2024-12-07,2024,2024-12,MY,Malaisie,4.2,102.0,Malaysia Premier Ball League,League,633
+2024-12-12,2024,2024-12,CA,Canada,56.1,-106.3,Regional Toronto,Regional,2137
+2024-12-21,2024,2024-12,JP,Japon,36.2,138.3,Champions League Osaka,Champions League,5000
+2025-01-11,2025,2025-01,KR,Corée du Sud,35.9,127.8,Korean League Season 2,League,405
+2025-01-18,2025,2025-01,BR,Brésil,-14.2,-51.9,Regional Rio de Janeiro,Regional,1139
+2025-01-18,2025,2025-01,GB,Royaume-Uni,54.0,-2.0,Regional Birmingham,Regional,2018
+2025-01-25,2025,2025-01,US,États-Unis,39.8,-98.6,"Regional San Antonio, TX",Regional,2400
+2025-02-08,2025,2025-02,MX,Mexique,23.6,-102.6,Regional Mérida,Regional,1151
+2025-02-15,2025,2025-02,JP,Japon,36.2,138.3,Champions League Fukuoka,Champions League,5000
+2025-02-15,2025,2025-02,KR,Corée du Sud,35.9,127.8,Korean League Season 3,League,306
+2025-02-15,2025,2025-02,PR,Porto Rico,18.2,-66.6,Special Event Puerto Rico,Special Event,299
+2025-02-21,2025,2025-02,GB,Royaume-Uni,54.0,-2.0,"EUIC 2025, London",International,3361
+2025-03-08,2025,2025-03,BR,Brésil,-14.2,-51.9,Regional Fortaleza,Regional,715
+2025-03-08,2025,2025-03,CA,Canada,56.1,-106.3,Regional Vancouver,Regional,1314
+2025-03-22,2025,2025-03,SE,Suède,60.1,18.6,Regional Stockholm,Regional,815
+2025-03-29,2025,2025-03,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,470
+2025-04-05,2025,2025-04,JP,Japon,36.2,138.3,Champions League Miyagi,Champions League,5000
+2025-04-12,2025,2025-04,KR,Corée du Sud,35.9,127.8,Korean League Season 4,League,308
+2025-04-12,2025,2025-04,US,États-Unis,39.8,-98.6,"Regional Atlanta, GA",Regional,2684
+2025-04-19,2025,2025-04,MX,Mexique,23.6,-102.6,Regional Monterrey,Regional,1327
+2025-04-19,2025,2025-04,MY,Malaisie,4.2,102.0,Malaysia Master Ball League,League,1017
+2025-04-26,2025,2025-04,ES,Espagne,40.5,-3.7,Special Event Sevilla,Special Event,817
+2025-04-26,2025,2025-04,PH,Philippines,12.9,121.8,Philippines Master Ball League,League,515
+2025-04-26,2025,2025-04,ZA,Afrique du Sud,-30.6,22.9,Special Event Johannesburg,Special Event,85
+2025-05-03,2025,2025-05,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,5000
+2025-05-03,2025,2025-05,US,États-Unis,39.8,-98.6,"Regional Milwaukee, WI",Regional,1657
+2025-05-04,2025,2025-05,JP,Japon,36.2,138.3,Champions League Aichi Expanded,Champions League,800
+2025-05-17,2025,2025-05,AU,Australie,-25.3,133.8,Regional Melbourne,Regional,563
+2025-05-17,2025,2025-05,CL,Chili,-35.7,-71.5,Regional Santiago,Regional,1249
+2025-05-17,2025,2025-05,NL,Pays-Bas,52.1,5.3,Special Event Utrecht,Special Event,1241
+2025-05-24,2025,2025-05,ID,Indonésie,-0.8,113.9,Indonesia Master Ball League,League,942
+2025-05-24,2025,2025-05,US,États-Unis,39.8,-98.6,"Regional Portland, OR",Regional,1688
+2025-05-24,2025,2025-05,ZA,Afrique du Sud,-30.6,22.9,Special Event Durban,Special Event,91
+2025-05-31,2025,2025-05,IT,Italie,41.9,12.6,Special Event Bologna,Special Event,1239
+2025-06-07,2025,2025-06,KR,Corée du Sud,35.9,127.8,Korean League Final Season,League,475
+2025-06-13,2025,2025-06,US,États-Unis,39.8,-98.6,"NAIC 2025, New Orleans",International,3812
+2025-06-21,2025,2025-06,JP,Japon,36.2,138.3,Japan Championships 2025,National,2394
+2025-06-28,2025,2025-06,SG,Singapour,1.35,103.8,Singapore Master Ball League,League,524
+2025-08-15,2025,2025-08,US,États-Unis,39.8,-98.6,World Championships 2025,Worlds,721
+2025-09-06,2025,2025-09,PH,Philippines,12.9,121.8,Philippines Premier Ball League,League,799
+2025-09-13,2025,2025-09,DE,Allemagne,51.2,10.4,Regional Frankfurt,Regional,2433
+2025-09-13,2025,2025-09,MX,Mexique,23.6,-102.6,Regional Monterrey,Regional,1620
+2025-09-20,2025,2025-09,JP,Japon,36.2,138.3,Champions League Yokohama,Champions League,6000
+2025-09-20,2025,2025-09,MY,Malaisie,4.2,102.0,Malaysia Premier Ball League,League,1250
+2025-09-20,2025,2025-09,US,États-Unis,39.8,-98.6,"Regional Pittsburgh, PA",Regional,2691
+2025-10-11,2025,2025-10,BR,Brésil,-14.2,-51.9,Regional Belo Horizonte,Regional,1117
+2025-10-11,2025,2025-10,US,États-Unis,39.8,-98.6,"Regional Milwaukee, WI",Regional,2305
+2025-10-25,2025,2025-10,FR,France,46.6,2.2,Regional Lille,Regional,2028
+2025-11-01,2025,2025-11,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,617
+2025-11-01,2025,2025-11,PL,Pologne,51.9,19.1,Regional Gdańsk,Regional,1675
+2025-11-15,2025,2025-11,AR,Argentine,-38.4,-63.6,Special Event Buenos Aires,Special Event,350
+2025-11-15,2025,2025-11,SG,Singapour,1.35,103.8,Singapore Premier Ball League,League,647
+2025-11-15,2025,2025-11,US,États-Unis,39.8,-98.6,"Regional Las Vegas, NV",Regional,2919
+2025-11-21,2025,2025-11,BR,Brésil,-14.2,-51.9,"LAIC 2025–26, São Paulo",International,2117
+2025-11-22,2025,2025-11,ID,Indonésie,-0.8,113.9,Indonesia Premier Ball League,League,827
+2025-11-29,2025,2025-11,DE,Allemagne,51.2,10.4,Regional Stuttgart,Regional,2200
+2025-11-29,2025,2025-11,KR,Corée du Sud,35.9,127.8,Korean League Season 1,League,469
+2025-12-06,2025,2025-12,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,6500
+2026-01-10,2026,2026-01,KR,Corée du Sud,35.9,127.8,Korean League Season 2,League,387
+2026-01-17,2026,2026-01,CA,Canada,56.1,-106.3,Regional Toronto,Regional,2270
+2026-01-24,2026,2026-01,GB,Royaume-Uni,54.0,-2.0,Regional Birmingham,Regional,2344
+2026-01-24,2026,2026-01,MX,Mexique,23.6,-102.6,Regional Mérida,Regional,1690
+2026-01-24,2026,2026-01,NZ,Nouvelle-Zélande,-40.9,174.9,Special Event Auckland,Special Event,80
+2026-02-07,2026,2026-02,AU,Australie,-25.3,133.8,Regional Sydney,Regional,699
+2026-02-07,2026,2026-02,CL,Chili,-35.7,-71.5,Regional Santiago,Regional,1670
+2026-02-13,2026,2026-02,GB,Royaume-Uni,54.0,-2.0,"EUIC 2026, London",International,4010
+2026-02-21,2026,2026-02,JP,Japon,36.2,138.3,Champions League Fukuoka,Champions League,7000
+2026-02-28,2026,2026-02,US,États-Unis,39.8,-98.6,"Regional Seattle, WA",Regional,2231
+2026-03-07,2026,2026-03,KR,Corée du Sud,35.9,127.8,Korean League Season 3,League,382
+2026-03-07,2026,2026-03,PR,Porto Rico,18.2,-66.6,Special Event San Juan,Special Event,356
+2026-03-14,2026,2026-03,BR,Brésil,-14.2,-51.9,Regional Curitiba,Regional,1449
+2026-03-21,2026,2026-03,US,États-Unis,39.8,-98.6,"Regional Houston, TX",Regional,2635
+2026-03-28,2026,2026-03,ES,Espagne,40.5,-3.7,Special Event Sevilla,Special Event,1337
+2026-03-28,2026,2026-03,JP,Japon,36.2,138.3,Champions League Osaka,Champions League,7500
+2026-03-28,2026,2026-03,ZA,Afrique du Sud,-30.6,22.9,Special Event Cape Town,Special Event,88
+2026-04-04,2026,2026-04,MX,Mexique,23.6,-102.6,Regional Querétaro,Regional,1446
+2026-04-04,2026,2026-04,US,États-Unis,39.8,-98.6,"Regional Orlando, FL",Regional,2745
+2026-04-25,2026,2026-04,CZ,Tchéquie,49.8,15.5,Regional Prague,Regional,1370
+2026-04-25,2026,2026-04,KR,Corée du Sud,35.9,127.8,Korean League Season 4,League,397
+2026-05-09,2026,2026-05,JP,Japon,36.2,138.3,Champions League Aichi,Champions League,8000
+2026-05-09,2026,2026-05,US,États-Unis,39.8,-98.6,"Regional Los Angeles, CA",Regional,1849
+2026-05-10,2026,2026-05,JP,Japon,36.2,138.3,CL Aichi Open League,Champions League,926
+2026-05-16,2026,2026-05,BR,Brésil,-14.2,-51.9,Regional Campinas,Regional,1725
+2026-05-16,2026,2026-05,NL,Pays-Bas,52.1,5.3,Regional Utrecht,Regional,2150
+2026-05-23,2026,2026-05,AU,Australie,-25.3,133.8,Regional Melbourne,Regional,959
+2026-05-23,2026,2026-05,PE,Pérou,-9.2,-75.0,Special Event Lima,Special Event,499
+2026-05-24,2026,2026-05,KR,Corée du Sud,35.9,127.8,Korean League Final Season,League,645
+2026-05-30,2026,2026-05,US,États-Unis,39.8,-98.6,"Regional Indianapolis, IN",Regional,1974
+2026-06-06,2026,2026-06,IT,Italie,41.9,12.6,Special Event Turin,Special Event,2033
+2026-06-06,2026,2026-06,JP,Japon,36.2,138.3,Japan Championships 2026,National,2700
+2026-06-10,2026,2026-06,US,États-Unis,39.8,-98.6,"NAIC 2026, New Orleans",International,3752
+2026-08-28,2026,2026-08,US,États-Unis,39.8,-98.6,World Championships 2026,Worlds,797
+2026-09-19,2026,2026-09,ID,Indonésie,-0.8,113.9,Indonesia Premier Ball League,League,1384
+2026-09-19,2026,2026-09,US,États-Unis,39.8,-98.6,"Regional Baltimore, MD",Regional,3122
+2026-09-20,2026,2026-09,JP,Japon,36.2,138.3,Champions League Yokohama,Champions League,5000
+2026-09-26,2026,2026-09,AU,Australie,-25.3,133.8,Regional Brisbane,Regional,817
+2026-09-26,2026,2026-09,DE,Allemagne,51.2,10.4,Regional Frankfurt,Regional,2793
+2026-10-03,2026,2026-10,BR,Brésil,-14.2,-51.9,Regional Recife,Regional,1074
+2026-10-10,2026,2026-10,US,États-Unis,39.8,-98.6,"Regional Louisville, KY",Regional,2927
+2026-10-17,2026,2026-10,FR,France,46.6,2.2,Regional Nice,Regional,2336

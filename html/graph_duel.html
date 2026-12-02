@@ -5,25 +5,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pokémon – Le duel des types</title>
-  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/graph_duel.css">
 </head>
 
 <body>
-  <button id="retour" class="btn-retour" onclick="window.location.href='../index.html'">
-    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-      stroke-linecap="round" stroke-linejoin="round">
-      <path d="M19 12H5M12 19l-7-7 7-7" />
-    </svg>
-    Retour à l'accueil
-  </button>
+  <nav class="barre-nav">
+    <div class="barre-nav-contenu">
+      <a href="../index.html" class="lien-retour">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Retour à l'accueil
+      </a>
+      <span class="logo">Poké<span>Stats</span></span>
+    </div>
+  </nav>
 
-  <header>
+  <header class="entete-page">
     <h1>Le duel des types</h1>
     <p>Choisis un type : à gauche, les dégâts qu'il <strong>subit</strong> face à chaque adversaire ; à droite, ceux qu'il
       <strong>inflige</strong>. Plus la barre est longue, plus les dégâts sont importants. Vert = avantage, rouge = danger.</p>
   </header>
 
-  <main class="large">
+  <main class="page large">
     <section class="controles controles-duel">
       <div id="choix-types" class="choix-types" aria-label="Choisir un type"></div>
       <div class="options-duel">
@@ -40,10 +47,20 @@
 
     <section id="bilan"></section>
 
-    <section id="duel" class="carte-duel"></section>
+    <section id="duel" class="carte-blanche"></section>
+
+    <aside class="variables-visuelles">
+      <h2>Variables visuelles utilisées</h2>
+      <ul>
+        <li><strong>Taille</strong> (longueur des barres) : multiplicateur de dégâts. Variable quantitative.</li>
+        <li><strong>Valeur</strong> (clair → foncé) : ×2 en rouge clair, ×4 en rouge foncé. Variable ordonnée.</li>
+        <li><strong>Couleur</strong> (vert / rouge) : avantage ou danger. Variable associative et sélective.</li>
+        <li><strong>Position</strong> (tri des lignes) : ordre des adversaires selon le critère choisi.</li>
+      </ul>
+    </aside>
   </main>
 
-  <div id="infobulle" role="tooltip"></div>
+  <div id="infobulle" class="infobulle" role="tooltip"></div>
 
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <script src="../js/graph_duel.js"></script>
