@@ -201,7 +201,8 @@ a:focus-visible {
     padding: 12px;
 }
 
-.carte-blanche svg {
+/* "> svg" : seulement le graphique principal, pas les SVG internes (ex. calque Leaflet de la carte) */
+.carte-blanche > svg {
     width: 100%;
     height: auto;
     display: block;

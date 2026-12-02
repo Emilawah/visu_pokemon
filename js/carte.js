@@ -76,8 +76,7 @@ function demarrer(lignes, tournois) {
     const etat = {
         mode: "mois",
         index: periodes.mois.length - 1, // on démarre sur le mois le plus récent
-        paysSelectionne: null,
-        lecture: null
+        paysSelectionne: null
     };
     const periodeCourante = () => periodes[etat.mode][etat.index];
 
@@ -310,10 +309,7 @@ function demarrer(lignes, tournois) {
                 g.append("title");
                 return g;
             })
-            .on("click", (event, d) => {
-                arreterLecture();
-                allerA(liste.indexOf(d));
-            });
+            .on("click", (event, d) => allerA(liste.indexOf(d)));
 
         groupes.select(".zone")
             .attr("x", d => x(d) - (x.step() - x.bandwidth()) / 2)
@@ -380,7 +376,15 @@ function demarrer(lignes, tournois) {
     // -------------------------------------------------
     // 9. Navigation dans le temps
     // -------------------------------------------------
-    const boutonLecture = document.getElementById("lecture");
+    const curseur = document.getElementById("curseur");
+
+    // Bornes du curseur selon le mode (mois ou année)
+    function majCurseur() {
+        const liste = periodes[etat.mode];
+        curseur.max = liste.length - 1;
+        document.getElementById("curseur-debut").textContent = libelle(liste[0]);
+        document.getElementById("curseur-fin").textContent = libelle(liste[liste.length - 1]);
+    }
 
     function mettreAJourEntete() {
         const p = periodeCourante();
@@ -393,31 +397,15 @@ function demarrer(lignes, tournois) {
 
     function allerA(index) {
         etat.index = Math.max(0, Math.min(periodes[etat.mode].length - 1, index));
+        curseur.value = etat.index;
         mettreAJourEntete();
         dessinerCarte();
         dessinerFrise();
         afficherDetails();
     }
 
-    function arreterLecture() {
-        if (etat.lecture) etat.lecture.stop();
-        etat.lecture = null;
-        boutonLecture.textContent = "▶ Lecture";
-    }
-
-    function basculerLecture() {
-        if (etat.lecture) return arreterLecture();
-        if (etat.index === periodes[etat.mode].length - 1) allerA(0); // on repart du début
-        boutonLecture.textContent = "⏸ Pause";
-        etat.lecture = d3.interval(() => {
-            if (etat.index >= periodes[etat.mode].length - 1) return arreterLecture();
-            allerA(etat.index + 1);
-        }, etat.mode === "mois" ? 500 : 1200);
-    }
-
     function changerMode(mode) {
         if (mode === etat.mode) return;
-        arreterLecture();
         const p = periodeCourante();
         etat.mode = mode;
         // On garde la même époque : mai 2024 -> 2024, et 2024 -> janvier 2024
@@ -425,6 +413,7 @@ function demarrer(lignes, tournois) {
             ? periodes.annee.indexOf(p.slice(0, 4))
             : Math.max(0, periodes.mois.findIndex(m => m.startsWith(p)));
         majBoutonsMode();
+        majCurseur();
         dessinerLegende();
         allerA(etat.index);
     }
@@ -437,16 +426,19 @@ function demarrer(lignes, tournois) {
 
     document.querySelectorAll("[data-mode]").forEach(b =>
         b.addEventListener("click", () => changerMode(b.dataset.mode)));
-    boutonLecture.addEventListener("click", basculerLecture);
-    document.getElementById("precedent").addEventListener("click", () => { arreterLecture(); allerA(etat.index - 1); });
-    document.getElementById("suivant").addEventListener("click", () => { arreterLecture(); allerA(etat.index + 1); });
+    // "input" se déclenche en continu pendant qu'on fait glisser le curseur
+    curseur.addEventListener("input", () => allerA(+curseur.value));
+    document.getElementById("precedent").addEventListener("click", () => allerA(etat.index - 1));
+    document.getElementById("suivant").addEventListener("click", () => allerA(etat.index + 1));
     document.addEventListener("keydown", e => {
-        if (e.key === "ArrowLeft") { arreterLecture(); allerA(etat.index - 1); }
-        if (e.key === "ArrowRight") { arreterLecture(); allerA(etat.index + 1); }
+        if (e.target === curseur) return; // le curseur gère déjà les flèches lui-même
+        if (e.key === "ArrowLeft") allerA(etat.index - 1);
+        if (e.key === "ArrowRight") allerA(etat.index + 1);
     });
 
     // Premier affichage
     majBoutonsMode();
+    majCurseur();
     dessinerLegende();
     allerA(etat.index);
 }

@@ -50,9 +50,15 @@
 
         <div class="lecteur">
           <button id="precedent" aria-label="Période précédente">‹</button>
-          <button id="lecture">▶ Lecture</button>
           <button id="suivant" aria-label="Période suivante">›</button>
         </div>
+      </div>
+
+      <!-- Curseur : on le fait glisser pour changer de période -->
+      <div class="curseur-temps">
+        <span id="curseur-debut"></span>
+        <input type="range" id="curseur" min="0" max="0" step="1" value="0" aria-label="Choisir la période">
+        <span id="curseur-fin"></span>
       </div>
 
       <!-- Carte -->

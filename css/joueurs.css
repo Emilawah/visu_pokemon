@@ -77,16 +77,21 @@
     background: #f9fafb;
 }
 
-.lecteur #lecture {
-    padding: 0 16px;
-    border: 0;
-    background: var(--jaune);
-    color: #fff;
+/* Curseur de période */
+.curseur-temps {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: .8rem;
     font-weight: 600;
+    color: var(--discret);
 }
 
-.lecteur #lecture:hover {
-    background: var(--jaune-fonce);
+#curseur {
+    flex: 1;
+    accent-color: var(--jaune);
+    cursor: pointer;
 }
 
 /* ---------- Carte ---------- */
