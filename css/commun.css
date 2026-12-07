@@ -1,0 +1,331 @@
+/* =====================================================
+   commun.css : chargé par TOUTES les pages.
+   Il pilote l'identité du site (couleurs, police, navigation,
+   composants partagés). Chaque page ajoute ensuite son propre
+   fichier CSS (accueil.css, graph_type.css, ...).
+   Changer une variable ici change tout le site.
+   ===================================================== */
+
+:root {
+    /* Couleurs de base */
+    --fond: #f6f7fb;
+    --carte: #ffffff;
+    --texte: #1f2430;
+    --discret: #6b7280;
+    --tres-discret: #9ca3af;
+    --bordure: #e5e7eb;
+    --grille: #d9dde7;
+
+    /* Couleurs d'accent */
+    --accent: #e63946;
+    --accent-fonce: #b91c1c;
+    --accent-clair: #fef2f2;
+    --jaune: #eab308;
+    --jaune-fonce: #ca8a04;
+    --jaune-texte: #a16207;
+    --jaune-clair: #fefce8;
+    --jaune-bord: #fde68a;
+    --vert: #2f9e5b;
+    --rouge: #d1495b;
+
+    /* Formes */
+    --rayon: 12px;
+    --rayon-grand: 24px;
+    --ombre: 0 1px 4px rgba(0, 0, 0, .08);
+    --ombre-forte: 0 10px 25px -5px rgba(0, 0, 0, .12);
+    --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--police);
+    background: var(--fond);
+    color: var(--texte);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+select {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--grille);
+    background: #fff;
+    cursor: pointer;
+}
+
+select:focus-visible,
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Barre de navigation (toutes les pages) ---------- */
+.barre-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 18px 16px;
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.barre-nav-contenu {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+}
+
+.liens-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+.liens-nav a,
+.lien-retour {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--discret);
+    transition: color .2s;
+}
+
+.liens-nav a:hover,
+.lien-retour:hover {
+    color: var(--accent);
+}
+
+.lien-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lien-retour svg {
+    width: 20px;
+    height: 20px;
+    transition: transform .2s;
+}
+
+.lien-retour:hover svg {
+    transform: translateX(-4px);
+}
+
+/* ---------- Mise en page des pages de visualisation ---------- */
+.entete-page {
+    text-align: center;
+    padding: 32px 16px 8px;
+}
+
+.entete-page h1 {
+    margin: 0 0 8px;
+    font-size: 1.9rem;
+    letter-spacing: -.02em;
+}
+
+.entete-page p {
+    margin: 0 auto;
+    max-width: 680px;
+    color: var(--discret);
+    line-height: 1.5;
+}
+
+.entete-page .consigne {
+    display: block;
+    margin-top: 6px;
+    font-weight: 600;
+    color: var(--jaune-texte);
+}
+
+.page {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+}
+
+.page.large {
+    max-width: 1100px;
+}
+
+/* Bloc blanc arrondi qui contient un graphique */
+.carte-blanche {
+    margin-top: 16px;
+    background: var(--carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 12px;
+}
+
+/* "> svg" : seulement le graphique principal, pas les SVG internes (ex. calque Leaflet de la carte) */
+.carte-blanche > svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Barre de contrôles (menus déroulants, boutons) */
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: center;
+    background: var(--carte);
+    padding: 14px 18px;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.controles label {
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+/* Encadré "Variables visuelles utilisées" présent sous chaque graphique */
+.variables-visuelles {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--carte);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+.variables-visuelles h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.variables-visuelles ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.note-source {
+    margin-top: 32px;
+    font-size: .75rem;
+    color: var(--tres-discret);
+}
+
+/* ---------- Infobulle (une seule pour tout le site) ---------- */
+.infobulle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .12s;
+    max-width: 280px;
+    background: #1f2430;
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: .85rem;
+    line-height: 1.4;
+}
+
+.titre-infobulle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.icone-infobulle {
+    width: 22px;
+    height: 22px;
+}
+
+.infobulle-valeur {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fde047;
+}
+
+.infobulle-note {
+    opacity: .7;
+    font-size: .78rem;
+}
+
+.infobulle-ligne {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* ---------- Message d'erreur de chargement ---------- */
+.erreur {
+    margin: 24px;
+    padding: 24px;
+    text-align: center;
+    color: var(--accent-fonce);
+    background: var(--accent-clair);
+    border: 1px solid #fecaca;
+    border-radius: var(--rayon);
+}
+
+/* ---------- Pied de page ---------- */
+.pied-page {
+    margin-top: auto;
+    padding: 32px 16px;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--tres-discret);
+    background: var(--carte);
+    border-top: 1px solid var(--bordure);
+}
+
+@media (max-width: 560px) {
+    .entete-page h1 {
+        font-size: 1.4rem;
+    }
+}

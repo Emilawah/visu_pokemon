@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéStats - Les joueurs dans le monde</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Leaflet : affiche la carte OpenStreetMap (zoom, déplacement) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/joueurs.css">
+</head>
+
+<body>
+  <nav class="barre-nav">
+    <div class="barre-nav-contenu">
+      <a href="../index.html" class="lien-retour">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Retour à l'accueil
+      </a>
+      <span class="logo">Poké<span>Stats</span></span>
+    </div>
+  </nav>
+
+  <header class="entete-page">
+    <h1>Les joueurs Pokémon dans le monde</h1>
+    <p>Nombre de joueurs inscrits aux grands tournois officiels du JCC Pokémon, pays par pays.
+      <span class="consigne">Zoomez pour séparer les regroupements, cliquez sur un pays pour voir ses tournois.</span>
+    </p>
+  </header>
+
+  <main class="page large">
+    <div class="carte-blanche">
+
+      <!-- Contrôles -->
+      <div class="controles-temps">
+        <div class="segment">
+          <button data-mode="mois">Par mois</button>
+          <button data-mode="annee">Par année</button>
+        </div>
+
+        <div class="periode-courante">
+          <div id="periode">…</div>
+          <div id="total">Chargement des données…</div>
+        </div>
+
+        <div class="lecteur">
+          <button id="precedent" aria-label="Période précédente">‹</button>
+          <button id="suivant" aria-label="Période suivante">›</button>
+        </div>
+      </div>
+
+      <!-- Curseur : on le fait glisser pour changer de période -->
+      <div class="curseur-temps">
+        <span id="curseur-debut"></span>
+        <input type="range" id="curseur" min="0" max="0" step="1" value="0" aria-label="Choisir la période">
+        <span id="curseur-fin"></span>
+      </div>
+
+      <!-- Carte -->
+      <div id="carte">
+        <div id="legende"></div>
+      </div>
+
+      <!-- Frise temporelle -->
+      <p class="frise-titre">Total mondial par période (cliquez sur une barre, ou utilisez les flèches ← → du clavier)</p>
+      <div id="frise"></div>
+
+      <!-- Détail d'un pays -->
+      <section id="details" hidden>
+        <div class="details-entete">
+          <h2 id="details-titre"></h2>
+          <button id="details-fermer" aria-label="Fermer">✕</button>
+        </div>
+        <div id="details-liste"></div>
+      </section>
+
+      <p class="note-source">Source : Limitless TCG (grands tournois officiels, 2019–2026). Une même personne peut
+        participer à plusieurs tournois.</p>
+    </div>
+
+    <aside class="variables-visuelles">
+      <h2>Variables visuelles utilisées</h2>
+      <ul>
+        <li><strong>Position</strong> (latitude / longitude) : le pays.</li>
+        <li><strong>Taille</strong> (aire des bulles, échelle racine carrée) : nombre de joueurs. Variable
+          quantitative.</li>
+        <li><strong>Couleur</strong> (jaune / rouge) : un pays seul ou un regroupement. Variable associative et
+          sélective.</li>
+        <li><strong>Valeur</strong> (barre foncée dans la frise) : la période affichée.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/carte.js"></script>
+</body>
+
+</html>

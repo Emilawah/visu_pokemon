@@ -1,0 +1,234 @@
+/* =====================================================
+   joueurs.css : carte des joueurs (Leaflet + D3)
+   ===================================================== */
+
+/* ---------- Barre de contrôles du temps ---------- */
+.controles-temps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Bascule "Par mois / Par année" */
+.segment {
+    display: inline-flex;
+    padding: 4px;
+    background: #f3f4f6;
+    border-radius: var(--rayon);
+}
+
+.segment button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--discret);
+    cursor: pointer;
+}
+
+.segment button:hover {
+    color: #374151;
+}
+
+.segment button.actif {
+    background: #fff;
+    color: var(--jaune-texte);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+
+.periode-courante {
+    min-width: 200px;
+    text-align: center;
+}
+
+#periode {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+#total {
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--jaune-fonce);
+}
+
+.lecteur {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lecteur button {
+    height: 40px;
+    min-width: 40px;
+    border-radius: var(--rayon);
+    border: 1px solid var(--bordure);
+    background: #fff;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.lecteur button:hover {
+    background: #f9fafb;
+}
+
+/* Curseur de période */
+.curseur-temps {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--discret);
+}
+
+#curseur {
+    flex: 1;
+    accent-color: var(--jaune);
+    cursor: pointer;
+}
+
+/* ---------- Carte ---------- */
+#carte {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    isolation: isolate; /* la carte reste sous la barre de navigation */
+}
+
+#legende {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1000;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, .9);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    font-size: .75rem;
+    color: #4b5563;
+    pointer-events: none;
+}
+
+.legende-titre {
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.legende-couleurs {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.legende-couleurs span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legende-couleurs i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* ---------- Frise temporelle ---------- */
+.frise-titre {
+    margin: 24px 0 4px;
+    font-size: .875rem;
+    color: var(--discret);
+}
+
+/* ---------- Détail des tournois d'un pays ---------- */
+#details {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--bordure);
+}
+
+.details-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+#details-titre {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#details-titre span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--tres-discret);
+}
+
+#details-fermer {
+    border: 0;
+    background: none;
+    font-size: 1.25rem;
+    color: var(--tres-discret);
+    cursor: pointer;
+}
+
+#details-fermer:hover {
+    color: #374151;
+}
+
+#details-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+}
+
+.tournoi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--jaune-clair);
+    border: 1px solid #fef08a;
+    border-radius: var(--rayon);
+}
+
+.tournoi-nom {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tournoi-infos {
+    font-size: .875rem;
+    color: var(--discret);
+}
+
+.tournoi-joueurs {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--jaune-texte);
+}
+
+.tournoi > div:first-child {
+    min-width: 0;
+}
+
+.vide {
+    color: var(--discret);
+    font-style: italic;
+}

@@ -1,0 +1,64 @@
+/* =====================================================
+   graph_type.css : graphique en araignée des types
+   ===================================================== */
+
+.anneau {
+    fill: none;
+    stroke: var(--grille);
+}
+
+.axe {
+    stroke: var(--grille);
+}
+
+.graduation {
+    font-size: 10px;
+    fill: var(--discret);
+}
+
+.etiquette {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Polygone : la distance au centre code le nombre de Pokémon */
+.forme {
+    fill: rgba(230, 57, 70, .25);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.point {
+    stroke: #fff;
+    stroke-width: 2;
+    cursor: pointer;
+}
+
+#graphique image {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .15s ease;
+    cursor: pointer;
+}
+
+#graphique image:hover {
+    transform: scale(1.5);
+}
+
+#resume {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--discret);
+    font-size: .95rem;
+}
+
+#resume strong {
+    color: var(--texte);
+}
+
+@media (max-width: 560px) {
+    .etiquette {
+        font-size: 15px;
+    }
+}
