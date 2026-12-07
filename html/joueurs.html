@@ -2,27 +2,33 @@
 <html lang="fr">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PokéStats - Les joueurs dans le monde</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <!-- Leaflet : affiche la carte OpenStreetMap (zoom, déplacement) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les joueurs dans le monde · PokéStats</title>
+  <link rel="icon" href="../assets/pokemon-types/electrik.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/joueurs.css">
 </head>
 
 <body>
-  <nav class="barre-nav">
+  <nav class="barre-nav" aria-label="Navigation principale">
     <div class="barre-nav-contenu">
-      <a href="../index.html" class="lien-retour">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="M19 12H5M12 19l-7-7 7-7" />
-        </svg>
-        Retour à l'accueil
+      <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0z" fill="#ffd66b"/><path d="M2 12h20" stroke="#1d1d1f" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/></svg>
+        Poké<span>Stats</span>
       </a>
-      <span class="logo">Poké<span>Stats</span></span>
+      <div class="liens-nav">
+        <a href="graph_type.html">Types</a>
+        <a href="proportions_types.html">Proportions</a>
+        <a href="graph_duel.html">Duel</a>
+        <a href="statistiques_base.html">Statistiques</a>
+        <a href="legendaires.html">Légendaires</a>
+        <a href="joueurs.html" aria-current="page">Joueurs</a>
+      </div>
     </div>
   </nav>
 
@@ -38,19 +44,19 @@
 
       <!-- Contrôles -->
       <div class="controles-temps">
-        <div class="segment">
-          <button data-mode="mois">Par mois</button>
-          <button data-mode="annee">Par année</button>
+        <div class="segment" role="group" aria-label="Pas de temps">
+          <button type="button" data-mode="mois">Par mois</button>
+          <button type="button" data-mode="annee">Par année</button>
         </div>
 
-        <div class="periode-courante">
+        <div class="periode-courante" aria-live="polite">
           <div id="periode">…</div>
           <div id="total">Chargement des données…</div>
         </div>
 
         <div class="lecteur">
-          <button id="precedent" aria-label="Période précédente">‹</button>
-          <button id="suivant" aria-label="Période suivante">›</button>
+          <button type="button" id="precedent" aria-label="Période précédente">‹</button>
+          <button type="button" id="suivant" aria-label="Période suivante">›</button>
         </div>
       </div>
 
@@ -74,7 +80,7 @@
       <section id="details" hidden>
         <div class="details-entete">
           <h2 id="details-titre"></h2>
-          <button id="details-fermer" aria-label="Fermer">✕</button>
+          <button type="button" id="details-fermer" aria-label="Fermer">✕</button>
         </div>
         <div id="details-liste"></div>
       </section>
@@ -89,16 +95,18 @@
         <li><strong>Position</strong> (latitude / longitude) : le pays.</li>
         <li><strong>Taille</strong> (aire des bulles, échelle racine carrée) : nombre de joueurs. Variable
           quantitative.</li>
-        <li><strong>Couleur</strong> (jaune / rouge) : un pays seul ou un regroupement. Variable associative et
+        <li><strong>Couleur</strong> (jaune / rose) : un pays seul ou un regroupement. Variable associative et
           sélective.</li>
         <li><strong>Valeur</strong> (barre foncée dans la frise) : la période affichée.</li>
       </ul>
     </aside>
   </main>
 
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="../js/carte.js"></script>
+  <footer class="pied-page">PokéStats Explorer · projet de visualisation de données · données : pokemon.csv &amp; Limitless TCG</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="../js/carte.js"></script>
 </body>
 
 </html>

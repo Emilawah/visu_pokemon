@@ -4,34 +4,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon – Les types par génération</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <title>Les types par génération · PokéStats</title>
+  <link rel="icon" href="../assets/pokemon-types/electrik.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/graph_type.css">
 </head>
 
 <body>
-  <nav class="barre-nav">
+  <nav class="barre-nav" aria-label="Navigation principale">
     <div class="barre-nav-contenu">
-      <a href="../index.html" class="lien-retour">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="M19 12H5M12 19l-7-7 7-7" />
-        </svg>
-        Retour à l'accueil
+      <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0z" fill="#ffd66b"/><path d="M2 12h20" stroke="#1d1d1f" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/></svg>
+        Poké<span>Stats</span>
       </a>
-      <span class="logo">Poké<span>Stats</span></span>
+      <div class="liens-nav">
+        <a href="graph_type.html" aria-current="page">Types</a>
+        <a href="proportions_types.html">Proportions</a>
+        <a href="graph_duel.html">Duel</a>
+        <a href="statistiques_base.html">Statistiques</a>
+        <a href="legendaires.html">Légendaires</a>
+        <a href="joueurs.html">Joueurs</a>
+      </div>
     </div>
   </nav>
 
   <header class="entete-page">
     <h1>Les types de Pokémon, génération par génération</h1>
     <p>Chaque branche de l'araignée est un type. Plus le point est éloigné du centre, plus il y a de Pokémon de ce type.
-      Change de génération pour voir la forme évoluer.</p>
+      <span class="consigne">Change de génération pour voir la forme évoluer.</span></p>
   </header>
 
   <main class="page">
-    <section class="controles">
+    <section class="controles" aria-label="Filtres">
       <label for="select-gen">Génération</label>
       <select id="select-gen"></select>
 
@@ -45,7 +52,7 @@
 
     <section id="graphique" class="carte-blanche"></section>
 
-    <section id="resume"></section>
+    <p id="resume" aria-live="polite"></p>
 
     <aside class="variables-visuelles">
       <h2>Variables visuelles utilisées</h2>
@@ -56,10 +63,10 @@
     </aside>
   </main>
 
-  <div id="infobulle" class="infobulle" role="tooltip"></div>
+  <footer class="pied-page">PokéStats Explorer · projet de visualisation de données · données : pokemon.csv &amp; Limitless TCG</footer>
 
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="../js/graph_type.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script type="module" src="../js/graph_type.js"></script>
 </body>
 
 </html>

@@ -3,6 +3,7 @@
 //  Leaflet : fond de carte OpenStreetMap + navigation
 //  D3      : lecture des CSV, bulles, clusters, frise, légende
 // =====================================================
+import { nombre, echapper, creerInfobulle, rendreActivable, afficherErreur } from "./commun.js";
 
 const CSV_PAYS = "../csv/joueurs_par_mois_pays.csv";
 const CSV_TOURNOIS = "../csv/tournois_pokemon_tcg.csv";
@@ -13,14 +14,19 @@ const RAYON_MAX = 48;        // rayon de la plus grosse bulle possible
 const NOMS_MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
     "août", "septembre", "octobre", "novembre", "décembre"];
 
-// Nombres à la française : 12 345
-const nombre = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", "€"] }).format(",d");
 // Nombres courts dans les bulles : 2,3 k
 const court = n => n >= 1000 ? (n / 1000).toFixed(1).replace(".", ",").replace(",0", "") + " k" : String(n);
 // "2024-05" -> "mai 2024", "2024" -> "2024"
 const libelle = p => p.length === 4 ? p : `${NOMS_MOIS[+p.slice(5) - 1]} ${p.slice(0, 4)}`;
 
-const tooltip = d3.select("body").append("div").attr("class", "infobulle");
+const infobulle = creerInfobulle();
+
+// Couleurs de la charte : jaune Pikachu = un pays seul, rose des joues = regroupement
+const COULEURS = {
+    seul: { fond: "#ffd66b", bord: "#c9962a", texte: "#4a3208" },
+    groupe: { fond: "#f28b93", bord: "#c64f5b", texte: "#3d0f14" },
+    frise: { courant: "#eab43a", autre: "#ffeab0" }
+};
 
 // -----------------------------------------------------
 // 1. Chargement des deux CSV (liés par code pays + période)
@@ -37,11 +43,7 @@ Promise.all([
 ]).then(([lignes, tournois]) => demarrer(lignes, tournois))
     .catch(erreur => {
         console.error("Erreur lors de la lecture des CSV :", erreur);
-        document.getElementById("carte").innerHTML = `
-            <div class="erreur">
-                <p><strong>Impossible de charger les données.</strong></p>
-                <p>Vérifiez que les fichiers CSV sont dans le dossier csv/.</p>
-            </div>`;
+        afficherErreur("#carte");
     });
 
 function demarrer(lignes, tournois) {
@@ -149,7 +151,12 @@ function demarrer(lignes, tournois) {
                         .attr("class", "bulle")
                         .attr("transform", d => `translate(${d.x},${d.y})`)
                         .style("cursor", "pointer")
-                        .style("pointer-events", "auto");
+                        .style("pointer-events", "auto")
+                        .call(sel => rendreActivable(sel, cliquerBulle, d => d.membres.length > 1
+                            ? `${d.membres.length} pays regroupés, ${d.joueurs} joueurs : zoomer`
+                            : `${d.membres[0].pays}, ${d.joueurs} joueurs : voir les tournois`))
+                        .on("focus", afficherInfobulle)
+                        .on("blur", cacherInfobulle);
                     g.append("circle").attr("r", 0);
                     g.append("text")
                         .attr("text-anchor", "middle")
@@ -172,13 +179,13 @@ function demarrer(lignes, tournois) {
             .on("click", cliquerBulle)
             .call(g => g.select("circle").transition(t)
                 .attr("r", d => Math.max(4, r(d.joueurs)))
-                .attr("fill", d => d.membres.length > 1 ? "#ef4444" : "#eab308")
-                .attr("fill-opacity", 0.8)
-                .attr("stroke", d => d.membres.length > 1 ? "#b91c1c" : "#a16207")
+                .attr("fill", d => d.membres.length > 1 ? COULEURS.groupe.fond : COULEURS.seul.fond)
+                .attr("fill-opacity", 0.85)
+                .attr("stroke", d => d.membres.length > 1 ? COULEURS.groupe.bord : COULEURS.seul.bord)
                 .attr("stroke-width", d => d.membres.some(m => m.code === etat.paysSelectionne) ? 3.5 : 1.5))
             .call(g => g.select("text")
                 .text(d => r(d.joueurs) >= 16 ? court(d.joueurs) : "")
-                .attr("fill", d => d.membres.length > 1 ? "#ffffff" : "#422006"));
+                .attr("fill", d => d.membres.length > 1 ? COULEURS.groupe.texte : COULEURS.seul.texte));
     }
 
     // -------------------------------------------------
@@ -188,28 +195,26 @@ function demarrer(lignes, tournois) {
         const groupe = d.membres.length > 1;
         const lignesPays = d.membres.slice(0, 6).map(m => `
             <div class="infobulle-ligne">
-                <span>${m.pays}</span><strong>${nombre(m.joueurs)}</strong>
+                <span>${echapper(m.pays)}</span><strong>${nombre(m.joueurs)}</strong>
             </div>`).join("");
         const reste = d.membres.length > 6 ? `<div class="infobulle-note">+ ${d.membres.length - 6} autres pays</div>` : "";
 
-        tooltip.html(`
-            <div class="titre-infobulle">${groupe ? `${d.membres.length} pays regroupés` : d.membres[0].pays}</div>
+        infobulle.montrer(event, `
+            <div class="titre-infobulle">${groupe ? `${d.membres.length} pays regroupés` : echapper(d.membres[0].pays)}</div>
             <div class="infobulle-valeur">${nombre(d.joueurs)} joueurs</div>
             <div>${d.nb} tournoi${d.nb > 1 ? "s" : ""} · ${libelle(periodeCourante())}</div>
             ${groupe
                 ? `${lignesPays}${reste}<div class="infobulle-note">Cliquez pour zoomer</div>`
                 : `<div class="infobulle-note">Cliquez pour voir les tournois</div>`}
         `);
-        deplacerInfobulle(event);
-        tooltip.interrupt().transition().duration(150).style("opacity", 1);
     }
 
     function deplacerInfobulle(event) {
-        tooltip.style("left", (event.clientX + 15) + "px").style("top", (event.clientY - 40) + "px");
+        infobulle.deplacer(event);
     }
 
     function cacherInfobulle() {
-        tooltip.interrupt().transition().duration(200).style("opacity", 0);
+        infobulle.cacher();
     }
 
     function cliquerBulle(event, d) {
@@ -247,7 +252,7 @@ function demarrer(lignes, tournois) {
 
         zone.hidden = false;
         document.getElementById("details-titre").innerHTML =
-            `${info.pays} <span>· ${libelle(p)}</span>`;
+            `${echapper(info.pays)} <span>· ${libelle(p)}</span>`;
 
         const conteneur = d3.select("#details-liste").html("");
         if (liste.length === 0) {
@@ -262,8 +267,8 @@ function demarrer(lignes, tournois) {
             .attr("class", "tournoi")
             .html(t => `
                 <div>
-                    <div class="tournoi-nom">${t.tournoi}</div>
-                    <div class="tournoi-infos">${formatDate(new Date(t.date))} · ${t.type}</div>
+                    <div class="tournoi-nom" title="${echapper(t.tournoi)}">${echapper(t.tournoi)}</div>
+                    <div class="tournoi-infos">${formatDate(new Date(t.date))} · ${echapper(t.type)}</div>
                 </div>
                 <div class="tournoi-joueurs">${nombre(t.joueurs)} joueurs</div>`);
     }
@@ -324,16 +329,15 @@ function demarrer(lignes, tournois) {
             .transition().duration(200)
             .attr("y", d => y(tot.get(d)))
             .attr("height", d => bas - y(tot.get(d)))
-            .attr("fill", d => d === courant ? "#ca8a04" : "#fde68a");
+            .attr("fill", d => d === courant ? COULEURS.frise.courant : COULEURS.frise.autre);
 
         groupes.select("title").text(d => `${libelle(d)} : ${nombre(tot.get(d))} joueurs`);
 
         // En mode mois, une graduation par année (sur janvier)
         const graduations = etat.mode === "mois" ? liste.filter(p => p.endsWith("-01")) : liste;
         gAxe.call(d3.axisBottom(x).tickValues(graduations).tickFormat(p => p.slice(0, 4)).tickSizeOuter(0))
-            .call(a => a.select(".domain").attr("stroke", "#e5e7eb"))
-            .call(a => a.selectAll(".tick line").attr("stroke", "#d1d5db"))
-            .call(a => a.selectAll("text").attr("fill", "#6b7280").attr("font-size", "12px"));
+            .attr("class", "axe-graphique")
+            .call(a => a.selectAll("text").attr("font-size", "12px"));
     }
 
     // -------------------------------------------------
@@ -355,22 +359,22 @@ function demarrer(lignes, tournois) {
             .attr("cy", v => base - r(v))
             .attr("r", v => r(v))
             .attr("fill", "none")
-            .attr("stroke", "#9ca3af");
+            .attr("stroke", "#8a8a93");
         g.append("line")
             .attr("x1", cx).attr("x2", base + 6)
             .attr("y1", v => base - 2 * r(v)).attr("y2", v => base - 2 * r(v))
-            .attr("stroke", "#d1d5db").attr("stroke-dasharray", "2 2");
+            .attr("stroke", "rgba(60,60,67,.2)").attr("stroke-dasharray", "2 2");
         g.append("text")
             .attr("x", base + 8)
             .attr("y", v => base - 2 * r(v))
             .attr("dy", "0.35em")
             .attr("font-size", 10)
-            .attr("fill", "#4b5563")
+            .attr("fill", "#5e5e66")
             .text(v => court(v));
 
         legende.append("div").attr("class", "legende-couleurs").html(`
-            <span><i style="background:#eab308"></i>1 pays</span>
-            <span><i style="background:#ef4444"></i>Regroupement</span>`);
+            <span><i style="background:${COULEURS.seul.fond}"></i>1 pays</span>
+            <span><i style="background:${COULEURS.groupe.fond}"></i>Regroupement</span>`);
     }
 
     // -------------------------------------------------
@@ -431,7 +435,8 @@ function demarrer(lignes, tournois) {
     document.getElementById("precedent").addEventListener("click", () => allerA(etat.index - 1));
     document.getElementById("suivant").addEventListener("click", () => allerA(etat.index + 1));
     document.addEventListener("keydown", e => {
-        if (e.target === curseur) return; // le curseur gère déjà les flèches lui-même
+        // Le curseur et les menus gèrent déjà les flèches ; sur la carte, elles servent à la déplacer
+        if (e.target.closest?.("input, select, textarea, #carte")) return;
         if (e.key === "ArrowLeft") allerA(etat.index - 1);
         if (e.key === "ArrowRight") allerA(etat.index + 1);
     });

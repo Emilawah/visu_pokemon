@@ -1,0 +1,104 @@
+/* =====================================================
+   proportions_types.css : barres empilées + matrice des combinaisons
+   ===================================================== */
+
+/* ---------- Barres ---------- */
+.ligne-type {
+    cursor: pointer;
+}
+
+.survol-ligne {
+    fill: transparent;
+    transition: fill .15s;
+}
+
+.ligne-type:hover .survol-ligne,
+.ligne-type:focus-visible .survol-ligne {
+    fill: rgba(118, 118, 128, .08);
+}
+
+.ligne-type:focus-visible .survol-ligne {
+    stroke: var(--ciel-fonce);
+    stroke-width: 2;
+}
+
+.nom-type {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.valeur-ligne {
+    font-size: 12px;
+    font-weight: 500;
+    fill: var(--discret);
+}
+
+.seg-unique,
+.seg-double {
+    rx: 4px;
+}
+
+/* ---------- Matrice ---------- */
+.ligne-entete .nom-type {
+    font-size: 12px;
+    fill: var(--discret);
+    transition: fill .15s;
+}
+
+.ligne-entete.active .nom-type {
+    fill: var(--texte);
+    font-weight: 700;
+}
+
+.case rect {
+    transition: opacity .15s;
+}
+
+.case text {
+    font-size: 11px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.case.vide rect {
+    stroke: var(--grille);
+    stroke-dasharray: 2 3;
+}
+
+.case:not(.vide) {
+    cursor: pointer;
+}
+
+.case:not(.vide):hover rect,
+.case:focus-visible rect {
+    stroke: var(--texte);
+    stroke-width: 2px;
+}
+
+.case.estompee rect,
+.case.estompee text {
+    opacity: .3;
+}
+
+.case.diagonale rect {
+    stroke-width: 1.5px;
+}
+
+.degrade {
+    display: inline-block;
+    width: 160px;
+    height: 10px;
+    border-radius: 5px;
+}
+
+.legende-diag {
+    margin-left: 12px;
+}
+
+/* ---------- Détails ---------- */
+.icone-titre {
+    width: 28px;
+    height: 28px;
+    vertical-align: -6px;
+    margin-right: 4px;
+}
