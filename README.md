@@ -41,9 +41,11 @@ assets/            icônes des types (PNG), image de la forêt, Pikachu animé
 
 ## Charte graphique
 
-Inspirée d'un étang en forêt : brume crème (`--fond`), vert forêt et mousse, bleu nuit de l'eau profonde,
-turquoise du lagon, lumière dorée et une touche d'orange « carpe » pour l'accent. Titres en *Fraunces*,
-texte en *Nunito*. Toutes les couleurs sont des variables CSS définies en haut de `css/commun.css`.
+Inspirée du Pikachu qui court dans l'herbe : un fond ciel → prairie, des panneaux en verre dépoli
+(`backdrop-filter`, façon interface Apple) et quatre couleurs pastel tirées de la scène :
+jaune Pikachu (`--pika`, couleur principale), vert herbe (`--herbe`), bleu ciel (`--ciel`) et le rose
+des joues (`--joue`) réservé aux accents. Police système (SF Pro sur Apple, Inter ailleurs).
+Toutes les couleurs sont des variables CSS définies en haut de `css/commun.css`.
 
 Les couleurs des 18 types restent les couleurs officielles (elles codent une donnée).
 

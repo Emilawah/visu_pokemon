@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proportions des types · PokéStats</title>
-  <link rel="icon" href="../assets/pokemon-types/eau.png">
+  <link rel="icon" href="../assets/pokemon-types/electrik.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/proportions_types.css">
 </head>
@@ -17,7 +17,7 @@
   <nav class="barre-nav" aria-label="Navigation principale">
     <div class="barre-nav-contenu">
       <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="#e0482a"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fbf8ee"/><path d="M2 12h20" stroke="#10241b" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#fbf8ee" stroke="#10241b" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0z" fill="#ffd66b"/><path d="M2 12h20" stroke="#1d1d1f" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/></svg>
         Poké<span>Stats</span>
       </a>
       <div class="liens-nav">
@@ -47,12 +47,12 @@
 
     <section class="carte-blanche">
       <h2 class="titre-bloc">Chaque type : seul ou en duo ?</h2>
-      <p class="sous-titre-bloc">Nombre de Pokémon portant chaque type, en type unique (foncé) ou associé à un second type
-        (clair). Le pourcentage est la part de tous les Pokémon de la sélection : un double type compte pour ses deux types,
+      <p class="sous-titre-bloc">Nombre de Pokémon portant chaque type, en type unique (vert) ou associé à un second type
+        (jaune). Le pourcentage est la part de tous les Pokémon de la sélection : un double type compte pour ses deux types,
         le total dépasse donc 100 %.</p>
       <div class="legende-html">
-        <span><i class="pastille" style="background:var(--eau)"></i>Type unique</span>
-        <span><i class="pastille" style="background:var(--lagon-clair)"></i>Double type</span>
+        <span><i class="pastille" style="background:#8cc277"></i>Type unique</span>
+        <span><i class="pastille" style="background:var(--pika)"></i>Double type</span>
       </div>
       <div id="barres" class="defilement"></div>
     </section>
@@ -74,9 +74,9 @@
       <h2>Variables visuelles utilisées</h2>
       <ul>
         <li><strong>Taille</strong> (longueur des barres) : nombre de Pokémon par type. Variable quantitative.</li>
-        <li><strong>Valeur</strong> (foncé / clair) : type unique ou double type. Variable ordonnée et sélective.</li>
+        <li><strong>Couleur</strong> (vert / jaune) : type unique ou double type. Variable associative et sélective.</li>
         <li><strong>Position</strong> (ligne × colonne) : la paire de types croisée.</li>
-        <li><strong>Valeur</strong> (crème → bleu nuit) dans la matrice : fréquence de la combinaison. Variable ordonnée.</li>
+        <li><strong>Valeur</strong> (blanc → vert) dans la matrice : fréquence de la combinaison. Variable ordonnée.</li>
       </ul>
     </aside>
   </main>

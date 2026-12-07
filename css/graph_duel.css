@@ -20,15 +20,15 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 10px 4px 4px;
-    border: 2px solid transparent;
+    padding: 4px 11px 4px 4px;
+    border: 1px solid var(--bordure);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--c) 22%, var(--creme));
+    background: color-mix(in srgb, var(--c) 14%, #fff);
     font-size: .8rem;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--texte);
     cursor: pointer;
-    transition: transform .12s ease, border-color .12s ease;
+    transition: transform .12s ease, background-color .12s ease, box-shadow .12s ease;
 }
 
 .type-btn img {
@@ -37,21 +37,23 @@
 }
 
 .type-btn:not(:has(img)) {
-    padding-left: 10px;
+    padding-left: 11px;
 }
 
 .type-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--c) 26%, #fff);
 }
 
 .type-btn.actif {
-    border-color: var(--eau);
-    background: color-mix(in srgb, var(--c) 55%, var(--creme));
-    box-shadow: 0 4px 10px -4px rgba(31, 59, 122, .5);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--c) 40%, #fff);
+    border-color: color-mix(in srgb, var(--c) 70%, #000);
+    box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--c) 80%, #000);
 }
 
 .type-btn.actif2 {
-    border: 2px dashed var(--eau);
+    border-style: dashed;
 }
 
 .options-duel {
@@ -65,10 +67,12 @@
 /* ---------- Bilan chiffré ---------- */
 #bilan {
     margin-top: 16px;
-    background: var(--carte);
-    border: 1px solid var(--bordure);
-    border-radius: var(--rayon);
-    padding: 14px 18px;
+    padding: 16px 20px;
+    border-radius: var(--rayon-grand);
+    background: var(--verre);
+    -webkit-backdrop-filter: var(--flou);
+    backdrop-filter: var(--flou);
+    border: 1px solid var(--verre-bord);
     box-shadow: var(--ombre);
 }
 
@@ -80,13 +84,12 @@
 
 .bilan-titre h2 {
     margin: 0 0 0 4px;
-    color: var(--nuit);
     font-size: 1.3rem;
 }
 
 .icone-fiche {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
 }
 
 .bilan-chiffres {
@@ -97,6 +100,7 @@
     margin: 10px 0 0;
     padding: 0;
     font-size: .92rem;
+    color: var(--discret);
 }
 
 .bilan-chiffres strong {
@@ -104,9 +108,9 @@
     margin-right: 4px;
 }
 
-.b-vert strong { color: var(--vert); }
-.b-rouge strong { color: var(--rouge); }
-.b-noir strong { color: var(--nuit); }
+.b-vert strong { color: var(--herbe-texte); }
+.b-rouge strong { color: var(--joue-fonce); }
+.b-noir strong { color: var(--texte); }
 
 .note {
     margin: 10px 0 0;
@@ -116,10 +120,10 @@
 
 /* ---------- Graphique SVG ---------- */
 .duel-titre {
-    font-size: 14px;
-    font-weight: 800;
-    fill: var(--eau-profonde);
-    letter-spacing: .06em;
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--tres-discret);
+    letter-spacing: .08em;
 }
 
 .duel-sous-titre {
@@ -133,8 +137,8 @@
 }
 
 .duel-axe {
-    stroke: var(--tres-discret);
-    stroke-width: 1.5;
+    stroke: rgba(60, 60, 67, .3);
+    stroke-width: 1.2;
 }
 
 .duel-grad {
@@ -143,8 +147,8 @@
 }
 
 .duel-nom {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 600;
     fill: var(--texte);
 }
 
@@ -158,15 +162,15 @@
 }
 
 .duel-ligne:hover .duel-survol {
-    fill: rgba(42, 157, 143, .10);
+    fill: rgba(118, 118, 128, .08);
 }
 
 .duel-ligne.choisi .duel-survol {
-    fill: rgba(233, 185, 58, .22);
+    fill: rgba(255, 214, 107, .35);
 }
 
 .duel-ligne:focus-visible .duel-survol {
-    stroke: var(--lagon);
+    stroke: var(--ciel-fonce);
     stroke-width: 2;
 }
 
@@ -174,11 +178,11 @@
 .val-att {
     font-size: 11.5px;
     fill: var(--discret);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .val-def.fort,
 .val-att.fort {
     fill: var(--texte);
-    font-weight: 800;
+    font-weight: 700;
 }

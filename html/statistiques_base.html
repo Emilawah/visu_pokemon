@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statistiques de base · PokéStats</title>
-  <link rel="icon" href="../assets/pokemon-types/eau.png">
+  <link rel="icon" href="../assets/pokemon-types/electrik.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/statistiques_base.css">
 </head>
@@ -17,7 +17,7 @@
   <nav class="barre-nav" aria-label="Navigation principale">
     <div class="barre-nav-contenu">
       <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="#e0482a"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fbf8ee"/><path d="M2 12h20" stroke="#10241b" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#fbf8ee" stroke="#10241b" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0z" fill="#ffd66b"/><path d="M2 12h20" stroke="#1d1d1f" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/></svg>
         Poké<span>Stats</span>
       </a>
       <div class="liens-nav">
@@ -50,8 +50,8 @@
       <p class="sous-titre-bloc">La ligne suit la moyenne de chaque génération. La bande montre où se trouve la moitié
         « centrale » des Pokémon (du 1<sup>er</sup> au 3<sup>e</sup> quartile) ; les pointillés, la médiane.</p>
       <div class="legende-html">
-        <span><i class="pastille" style="background:var(--carpe)"></i>Moyenne</span>
-        <span><i class="pastille" style="background:var(--lagon-clair)"></i>1<sup>er</sup> – 3<sup>e</sup> quartile</span>
+        <span><i class="pastille" style="background:var(--pika-fonce)"></i>Moyenne</span>
+        <span><i class="pastille" style="background:var(--ciel)"></i>1<sup>er</sup> – 3<sup>e</sup> quartile</span>
         <span><i class="pastille trait-pointille"></i>Médiane</span>
         <span><i class="pastille trait-reference"></i>Moyenne toutes générations <strong id="valeur-reference"></strong></span>
       </div>
@@ -61,7 +61,7 @@
     <section class="carte-blanche">
       <h2 class="titre-bloc">Profil de chaque génération</h2>
       <p class="sous-titre-bloc">Moyenne de chaque statistique, comparée à la moyenne toutes générations confondues :
-        turquoise = au-dessus, orange = en dessous.</p>
+        vert = au-dessus, rose = en dessous.</p>
       <div id="legende-tableau" class="legende-html"></div>
       <div id="tableau" class="defilement"></div>
     </section>
@@ -71,7 +71,7 @@
       <ul>
         <li><strong>Position</strong> (axe vertical) : valeur moyenne de la statistique. Variable quantitative.</li>
         <li><strong>Taille</strong> (épaisseur de la bande) : dispersion entre les Pokémon d'une génération.</li>
-        <li><strong>Couleur</strong> (orange ↔ turquoise) dans le tableau : écart à la moyenne globale. Variable
+        <li><strong>Couleur</strong> (rose ↔ vert) dans le tableau : écart à la moyenne globale. Variable
           ordonnée, divergente autour de zéro.</li>
       </ul>
     </aside>

@@ -3,34 +3,33 @@
    ===================================================== */
 
 .bar {
-    fill: var(--or);
+    fill: var(--pika);
     cursor: pointer;
     transition: fill .2s;
 }
 
 .bar:hover,
 .bar.active {
-    fill: var(--or-fonce);
+    fill: var(--pika-fonce);
 }
 
 .bar:focus-visible {
-    stroke: var(--eau);
+    stroke: var(--ciel-fonce);
     stroke-width: 3;
 }
 
 /* Quand une barre est choisie, les autres s'éclaircissent (valeur = sélective) */
 .graphique-selection .bar:not(.active):not(:hover) {
-    fill: #f0d98f;
+    fill: #ffeab0;
 }
 
 .valeur-barre {
     font-size: 13px;
-    font-weight: 800;
-    fill: var(--or-texte);
+    font-weight: 700;
+    fill: var(--pika-texte);
     pointer-events: none;
 }
 
 .axe-graphique .nom-region {
     fill: var(--tres-discret);
-    font-weight: 600;
 }

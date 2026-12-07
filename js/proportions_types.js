@@ -9,8 +9,8 @@ import {
 } from "./commun.js";
 
 const infobulle = creerInfobulle();
-const COULEUR_UNIQUE = "#1f3b7a";   // --eau
-const COULEUR_DOUBLE = "#9fd8cc";   // --lagon-clair
+const COULEUR_UNIQUE = "#8cc277";   // vert herbe
+const COULEUR_DOUBLE = "#ffd66b";   // jaune Pikachu
 
 // ---------------------------------------------------------------------
 // Graphique 1 : barres empilées
@@ -63,7 +63,7 @@ lignesEntete.append("text")
     .attr("class", "nom-type").text(d => d);
 
 const echelleCouleur = d3.scaleSequentialSqrt(
-    d3.interpolateRgbBasis(["#f2eedf", "#9fd8cc", "#2a9d8f", "#1f3b7a", "#152a5c"]));
+    d3.interpolateRgbBasis(["#fbfbf8", "#fff0bd", "#cfe7b0", "#8dc27a", "#4a8a46"]));
 
 // ---------------------------------------------------------------------
 // Détails : liste de Pokémon sous les graphiques
@@ -198,11 +198,11 @@ chargerPokemon().then(pokemon => {
         const maxDiag = Math.max(1, d3.max(cases.filter(c => c.diagonale), c => c.n));
 
         const fond = c => c.diagonale
-            ? d3.interpolateRgb("#fbf8ee", couleurType(c.ligne))(0.25 + 0.6 * c.n / maxDiag)
-            : c.n === 0 ? "#fbf8ee" : echelleCouleur(c.n);
+            ? d3.interpolateRgb("#ffffff", couleurType(c.ligne))(0.25 + 0.6 * c.n / maxDiag)
+            : c.n === 0 ? "rgba(255,255,255,.5)" : echelleCouleur(c.n);
         const encre = c => {
             const l = d3.hsl(fond(c)).l;
-            return l < 0.55 ? "#fbf8ee" : "#1d2b24";
+            return l < 0.5 ? "#ffffff" : "#1d1d1f";
         };
 
         const cellules = gCasesM.selectAll("g.case").data(cases, c => `${c.ligne}|${c.col}`).join(enter => {
@@ -248,7 +248,7 @@ chargerPokemon().then(pokemon => {
             <span>0</span>
             <span class="degrade" style="background:linear-gradient(to right, ${degrade})"></span>
             <span>${maxCombo} Pokémon</span>
-            <span class="legende-diag"><i class="pastille" style="background:${d3.interpolateRgb("#fbf8ee", couleurType("Feu"))(0.6)};border:1.5px solid ${d3.color(couleurType("Feu")).darker(0.4)}"></i>diagonale : type unique (couleur du type)</span>`);
+            <span class="legende-diag"><i class="pastille" style="background:${d3.interpolateRgb("#ffffff", couleurType("Feu"))(0.6)};border:1.5px solid ${d3.color(couleurType("Feu")).darker(0.4)}"></i>diagonale : type unique (couleur du type)</span>`);
     }
 
     // Surligne la ligne et la colonne d'une case

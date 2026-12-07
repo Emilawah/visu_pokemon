@@ -4,59 +4,60 @@
 
 /* ---------- Courbe ---------- */
 .bande {
-    fill: var(--lagon-clair);
-    fill-opacity: .55;
+    fill: var(--ciel);
+    fill-opacity: .4;
 }
 
 .ligne-mediane {
     fill: none;
-    stroke: var(--eau);
-    stroke-width: 1.8;
+    stroke: var(--ciel-fonce);
+    stroke-width: 1.6;
     stroke-dasharray: 5 5;
 }
 
 .ligne-moyenne {
     fill: none;
-    stroke: var(--carpe);
-    stroke-width: 3.5;
+    stroke: var(--pika-fonce);
+    stroke-width: 3;
     stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .reference line {
-    stroke: var(--nuit);
-    stroke-opacity: .45;
+    stroke: var(--texte);
+    stroke-opacity: .3;
     stroke-dasharray: 2 4;
 }
 
 .reference text {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     fill: var(--discret);
 }
 
 .point-moyenne circle {
-    fill: var(--carpe);
-    stroke: var(--creme);
-    stroke-width: 2.5;
+    fill: var(--pika);
+    stroke: var(--pika-fonce);
+    stroke-width: 2;
     transition: r .15s;
 }
 
 .point-moyenne text {
     font-size: 12px;
-    font-weight: 800;
-    fill: var(--carpe-fonce);
+    font-weight: 700;
+    fill: var(--pika-texte);
     paint-order: stroke;
-    stroke: var(--creme);
+    stroke: #fff;
     stroke-width: 4px;
 }
 
 .point-moyenne.actif circle {
-    r: 9px;
+    r: 8px;
 }
 
 .guide {
-    stroke: var(--eau);
-    stroke-opacity: .35;
+    stroke: var(--texte);
+    stroke-opacity: .2;
     stroke-width: 1.5;
     pointer-events: none;
 }
@@ -66,64 +67,62 @@
 }
 
 #evolution rect[tabindex]:focus-visible {
-    fill: rgba(42, 157, 143, .12);
+    fill: rgba(90, 155, 208, .1);
 }
 
 .axe-graphique .region {
     fill: var(--tres-discret);
-    font-weight: 600;
 }
 
 /* ---------- Légende ---------- */
 .trait-pointille {
     height: 0;
-    border-top: 2.5px dashed var(--eau);
+    border-top: 2px dashed var(--ciel-fonce);
     border-radius: 0;
 }
 
 .trait-reference {
     height: 0;
-    border-top: 2px dotted var(--nuit);
+    border-top: 2px dotted var(--texte);
     border-radius: 0;
-    opacity: .6;
+    opacity: .4;
 }
 
 .degrade {
     display: inline-block;
     width: 160px;
-    height: 12px;
-    border-radius: 6px;
-    border: 1px solid var(--bordure);
+    height: 10px;
+    border-radius: 5px;
 }
 
 /* ---------- Tableau ---------- */
 .entete-col {
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 12.5px;
+    font-weight: 600;
     fill: var(--discret);
     cursor: pointer;
 }
 
 .entete-col:hover,
 .entete-col.choisie {
-    fill: var(--nuit);
+    fill: var(--texte);
 }
 
 .entete-col:focus-visible {
-    fill: var(--lagon);
+    fill: var(--ciel-fonce);
     text-decoration: underline;
 }
 
 .entete-ligne {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 600;
     fill: var(--texte);
 }
 
 .colonne-choisie {
-    fill: var(--or-pale);
-    stroke: var(--or);
-    stroke-width: 1.5;
+    fill: var(--pika-pale);
+    stroke: var(--pika-fonce);
+    stroke-width: 1.2;
 }
 
 .cellule {
@@ -131,19 +130,19 @@
 }
 
 .cellule:hover rect {
-    stroke: var(--nuit);
-    stroke-width: 2;
+    stroke: var(--texte);
+    stroke-width: 1.5;
 }
 
 .cellule .moyenne {
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 13.5px;
+    font-weight: 700;
     pointer-events: none;
 }
 
 .cellule .ecart {
     font-size: 10.5px;
-    font-weight: 700;
-    opacity: .85;
+    font-weight: 500;
+    opacity: .8;
     pointer-events: none;
 }

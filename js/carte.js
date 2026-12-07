@@ -21,11 +21,11 @@ const libelle = p => p.length === 4 ? p : `${NOMS_MOIS[+p.slice(5) - 1]} ${p.sli
 
 const infobulle = creerInfobulle();
 
-// Couleurs de la charte : or = un pays seul, orange « carpe » = regroupement
+// Couleurs de la charte : jaune Pikachu = un pays seul, rose des joues = regroupement
 const COULEURS = {
-    seul: { fond: "#e9b93a", bord: "#7d5a0c", texte: "#3b2a05" },
-    groupe: { fond: "#e0482a", bord: "#8f2812", texte: "#fbf8ee" },
-    frise: { courant: "#c8941c", autre: "#f6dc7c" }
+    seul: { fond: "#ffd66b", bord: "#c9962a", texte: "#4a3208" },
+    groupe: { fond: "#f28b93", bord: "#c64f5b", texte: "#3d0f14" },
+    frise: { courant: "#eab43a", autre: "#ffeab0" }
 };
 
 // -----------------------------------------------------
@@ -359,17 +359,17 @@ function demarrer(lignes, tournois) {
             .attr("cy", v => base - r(v))
             .attr("r", v => r(v))
             .attr("fill", "none")
-            .attr("stroke", "#84928a");
+            .attr("stroke", "#8a8a93");
         g.append("line")
             .attr("x1", cx).attr("x2", base + 6)
             .attr("y1", v => base - 2 * r(v)).attr("y2", v => base - 2 * r(v))
-            .attr("stroke", "#d5cfb8").attr("stroke-dasharray", "2 2");
+            .attr("stroke", "rgba(60,60,67,.2)").attr("stroke-dasharray", "2 2");
         g.append("text")
             .attr("x", base + 8)
             .attr("y", v => base - 2 * r(v))
             .attr("dy", "0.35em")
             .attr("font-size", 10)
-            .attr("fill", "#56675c")
+            .attr("fill", "#5e5e66")
             .text(v => court(v));
 
         legende.append("div").attr("class", "legende-couleurs").html(`

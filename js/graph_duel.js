@@ -12,8 +12,8 @@ import {
 } from "./commun.js";
 
 // ---------- Couleurs des barres (vert = bon pour le type choisi) ----------
-const COUL_ATT = { 2: "#3f8f4e", 1: "#d9d4c0", 0.5: "#f1a08a", 0: "#1d2b24" };
-const COUL_DEF = { 4: "#9e2a14", 2: "#e0482a", 1: "#d9d4c0", 0.5: "#a9d18e", 0.25: "#3f8f4e", 0: "#1d2b24" };
+const COUL_ATT = { 2: "#6aa95a", 1: "#e4e4e8", 0.5: "#f6b9be", 0: "#3a3a3c" };
+const COUL_DEF = { 4: "#c94a57", 2: "#f28b93", 1: "#e4e4e8", 0.5: "#c4e3b3", 0.25: "#6aa95a", 0: "#3a3a3c" };
 const fmt = m => m === 0 ? "0" : m === 0.5 ? "½" : m === 0.25 ? "¼" : String(m);
 
 // ---------- Géométrie ----------

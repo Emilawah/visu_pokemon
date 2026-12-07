@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Si l'utilisateur préfère moins d'animations, Pikachu reste simplement visible
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         pikachu.style.opacity = 1;
-        pikachu.style.transform = "translateX(40vw)";
+        pikachu.style.transform = `translateX(${(section.clientWidth - pikachu.offsetWidth) / 2}px)`;
         return;
     }
 
@@ -20,8 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const total = window.innerHeight + rect.height;
         const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / total));
 
-        pikachu.style.opacity = progress > 0.05 && progress < 0.95 ? 1 : 0;
-        pikachu.style.transform = `translateX(${progress * 85}vw)`;
+        pikachu.style.opacity = progress > 0.02 && progress < 0.98 ? 1 : 0;
+        // Pikachu traverse la scène d'un bord à l'autre
+        const course = section.clientWidth - pikachu.offsetWidth;
+        pikachu.style.transform = `translateX(${progress * course}px)`;
         // Le fond défile en sens inverse : effet de parallaxe
         section.style.backgroundPosition = `${progress * -500}px 0`;
     }

@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le duel des types · PokéStats</title>
-  <link rel="icon" href="../assets/pokemon-types/eau.png">
+  <link rel="icon" href="../assets/pokemon-types/electrik.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/graph_duel.css">
 </head>
@@ -17,7 +17,7 @@
   <nav class="barre-nav" aria-label="Navigation principale">
     <div class="barre-nav-contenu">
       <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="#e0482a"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fbf8ee"/><path d="M2 12h20" stroke="#10241b" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#fbf8ee" stroke="#10241b" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><path d="M2.8 12a9.2 9.2 0 0 1 18.4 0z" fill="#ffd66b"/><path d="M2 12h20" stroke="#1d1d1f" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/></svg>
         Poké<span>Stats</span>
       </a>
       <div class="liens-nav">
@@ -35,7 +35,7 @@
     <h1>Le duel des types</h1>
     <p>Choisis un type : à gauche, les dégâts qu'il <strong>subit</strong> face à chaque adversaire ; à droite, ceux qu'il
       <strong>inflige</strong>. Plus la barre est longue, plus les dégâts sont importants.
-      <span class="consigne">Vert = avantage, rouge = danger.</span></p>
+      <span class="consigne">Vert = avantage, rose = danger.</span></p>
   </header>
 
   <main class="page large">
@@ -61,8 +61,8 @@
       <h2>Variables visuelles utilisées</h2>
       <ul>
         <li><strong>Taille</strong> (longueur des barres) : multiplicateur de dégâts. Variable quantitative.</li>
-        <li><strong>Valeur</strong> (clair → foncé) : ×2 en rouge clair, ×4 en rouge foncé. Variable ordonnée.</li>
-        <li><strong>Couleur</strong> (vert / rouge) : avantage ou danger. Variable associative et sélective.</li>
+        <li><strong>Valeur</strong> (clair → foncé) : ×2 en rose clair, ×4 en rose foncé. Variable ordonnée.</li>
+        <li><strong>Couleur</strong> (vert / rose) : avantage ou danger. Variable associative et sélective.</li>
         <li><strong>Position</strong> (tri des lignes) : ordre des adversaires selon le critère choisi.</li>
       </ul>
     </aside>

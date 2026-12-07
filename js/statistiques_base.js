@@ -50,7 +50,7 @@ const gSurligneT = svgT.append("g");   // colonne choisie, sous le reste
 const gEntetesT = svgT.append("g");
 const gLignesT = svgT.append("g");
 
-const couleurEcart = d3.scaleDiverging(d3.interpolateRgbBasis(["#c0391d", "#f1a08a", "#fbf8ee", "#9fd8cc", "#1f7a70"]));
+const couleurEcart = d3.scaleDiverging(d3.interpolateRgbBasis(["#d2525e", "#f6b9be", "#fbfbf8", "#c4e3b3", "#5a9c4d"]));
 
 // ---------------------------------------------------------------------
 // Calculs
@@ -216,7 +216,8 @@ chargerPokemon().then(pokemon => {
                 <div class="infobulle-note">Clique pour l'afficher dans le graphique</div>`));
 
         cases.select("rect").transition(t).attr("fill", c => couleurEcart(c.ecart));
-        const encre = c => Math.abs(c.ecart) > maxEcart * 0.6 ? "#fbf8ee" : "#1d2b24";
+        // Texte blanc seulement sur les fonds assez sombres
+        const encre = c => d3.hsl(couleurEcart(c.ecart)).l < 0.5 ? "#ffffff" : "#1d1d1f";
         cases.select(".moyenne").attr("fill", encre).text(c => arrondi(c.moyenne));
         cases.select(".ecart").attr("fill", encre)
             .text(c => `${c.ecart >= 0 ? "+" : "−"}${decimal(Math.abs(c.ecart) * 100)} %`);
