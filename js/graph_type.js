@@ -133,8 +133,10 @@ chargerPokemon().then(donnees => {
         const top = [...valeurs].sort((a, b) => b.valeur - a.valeur)[0];
         const libelle = { tous: "types 1 et 2", type1: "type 1 uniquement", type2: "doubles types (type 2)" }[mode];
         const titre = gen === "tout" ? "Toutes générations" : `Génération ${gen} (${NOMS_GEN[gen]})`;
+        // En mode "doubles types", seuls les Pokémon qui ont un type 2 sont comptés
+        const nbPokemon = mode === "type2" ? liste.filter(d => d.type2).length : liste.length;
         d3.select("#resume").html(
-            `<strong>${titre}</strong> – ${libelle} : ${liste.length} Pokémon. ` +
+            `<strong>${titre}</strong> – ${libelle} : ${nbPokemon} Pokémon. ` +
             `Type le plus représenté : <strong>${top.type}</strong> (${top.valeur} Pokémon).`
         );
     }

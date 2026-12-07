@@ -73,6 +73,12 @@ function demarrer(lignes, tournois) {
             .range([0, RAYON_MAX]);
     }
 
+    // Tournois en ligne (2020-2021) : pas de pays, donc pas de bulle, mais on les signale dans l'en-tête
+    const enLigne = {};
+    for (const mode of ["mois", "annee"]) {
+        enLigne[mode] = d3.rollup(tournois.filter(t => t.code === "ONLINE"), v => d3.sum(v, t => t.joueurs), cle[mode]);
+    }
+
     const infosPays = new Map(lignes.map(d => [d.code, { code: d.code, pays: d.pays, lat: d.lat, lon: d.lon }]));
 
     const etat = {
@@ -393,10 +399,11 @@ function demarrer(lignes, tournois) {
     function mettreAJourEntete() {
         const p = periodeCourante();
         const total = totaux[etat.mode].get(p);
+        const enLigneP = enLigne[etat.mode].get(p);
         document.getElementById("periode").textContent = libelle(p).replace(/^./, c => c.toUpperCase());
-        document.getElementById("total").textContent = total
-            ? `${nombre(total)} joueurs en tournoi`
-            : "Aucun tournoi sur cette période";
+        document.getElementById("total").textContent =
+            (total ? `${nombre(total)} joueurs en tournoi` : "Aucun tournoi en présentiel") +
+            (enLigneP ? ` · ${nombre(enLigneP)} en ligne` : "");
     }
 
     function allerA(index) {
