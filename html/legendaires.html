@@ -2,58 +2,64 @@
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéStats - Les Légendaires par Génération</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/commun.css">
-    <link rel="stylesheet" href="../css/legendaires.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les légendaires · PokéStats</title>
+  <link rel="icon" href="../assets/pokemon-types/eau.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/legendaires.css">
 </head>
 
 <body>
-    <nav class="barre-nav">
-        <div class="barre-nav-contenu">
-            <a href="../index.html" class="lien-retour">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M19 12H5M12 19l-7-7 7-7" />
-                </svg>
-                Retour à l'accueil
-            </a>
-            <span class="logo">Poké<span>Stats</span></span>
-        </div>
-    </nav>
+  <nav class="barre-nav" aria-label="Navigation principale">
+    <div class="barre-nav-contenu">
+      <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="#e0482a"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fbf8ee"/><path d="M2 12h20" stroke="#10241b" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#fbf8ee" stroke="#10241b" stroke-width="1.8"/></svg>
+        Poké<span>Stats</span>
+      </a>
+      <div class="liens-nav">
+        <a href="graph_type.html">Types</a>
+        <a href="proportions_types.html">Proportions</a>
+        <a href="graph_duel.html">Duel</a>
+        <a href="statistiques_base.html">Statistiques</a>
+        <a href="legendaires.html" aria-current="page">Légendaires</a>
+        <a href="joueurs.html">Joueurs</a>
+      </div>
+    </div>
+  </nav>
 
-    <header class="entete-page">
-        <h1>Légendaires par Génération</h1>
-        <p>Découvrez le nombre de Pokémon légendaires pour chaque génération.
-            <span class="consigne">Cliquez sur une barre pour révéler leurs noms !</span>
-        </p>
-    </header>
+  <header class="entete-page">
+    <h1>Les légendaires par génération</h1>
+    <p>Combien de Pokémon légendaires chaque génération a-t-elle introduits ?
+      <span class="consigne">Clique sur une barre pour révéler leurs noms !</span></p>
+  </header>
 
-    <main class="page large">
-        <section id="chart-container" class="carte-blanche"></section>
+  <main class="page large">
+    <section id="chart-container" class="carte-blanche defilement" style="--largeur-mini: 520px"></section>
 
-        <!-- Zone d'affichage des noms (cachée tant qu'aucune barre n'est cliquée) -->
-        <section id="legendary-details" hidden>
-            <h2 id="details-title"></h2>
-            <div id="details-grid"></div>
-        </section>
+    <!-- Zone d'affichage des noms (cachée tant qu'aucune barre n'est cliquée) -->
+    <section id="legendary-details" class="details" hidden aria-live="polite">
+      <h2 id="details-title"></h2>
+      <div id="details-grid" class="grille-badges"></div>
+    </section>
 
-        <aside class="variables-visuelles">
-            <h2>Variables visuelles utilisées</h2>
-            <ul>
-                <li><strong>Position</strong> (axe X) : la génération, dans l'ordre.</li>
-                <li><strong>Taille</strong> (hauteur des barres) : nombre de légendaires. Variable quantitative.</li>
-                <li><strong>Valeur</strong> (jaune foncé / jaune pâle) : la génération choisie ressort des autres.
-                    Variable
-                    sélective.</li>
-            </ul>
-        </aside>
-    </main>
+    <aside class="variables-visuelles">
+      <h2>Variables visuelles utilisées</h2>
+      <ul>
+        <li><strong>Position</strong> (axe X) : la génération, dans l'ordre.</li>
+        <li><strong>Taille</strong> (hauteur des barres) : nombre de légendaires. Variable quantitative.</li>
+        <li><strong>Valeur</strong> (or foncé / or pâle) : la génération choisie ressort des autres. Variable sélective.</li>
+      </ul>
+    </aside>
+  </main>
 
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="../js/legendaires.js"></script>
+  <footer class="pied-page">PokéStats Explorer · projet de visualisation de données · données : pokemon.csv &amp; Limitless TCG</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script type="module" src="../js/legendaires.js"></script>
 </body>
 
 </html>

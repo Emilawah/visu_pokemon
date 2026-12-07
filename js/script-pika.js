@@ -1,32 +1,38 @@
-// Animation du Pikachu et du fond au défilement
-document.addEventListener('DOMContentLoaded', () => {
-    const pikachu = document.getElementById('moving-pikachu');
-    const animationSection = document.getElementById('pikachu-animation-section');
+// Animation du Pikachu et du fond de forêt au défilement
+document.addEventListener("DOMContentLoaded", () => {
+    const pikachu = document.getElementById("moving-pikachu");
+    const section = document.getElementById("pikachu-animation-section");
+    if (!pikachu || !section) return;
 
-    if (!pikachu || !animationSection) return;
+    // Si l'utilisateur préfère moins d'animations, Pikachu reste simplement visible
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        pikachu.style.opacity = 1;
+        pikachu.style.transform = "translateX(40vw)";
+        return;
+    }
 
-    window.addEventListener('scroll', () => {
-        const currentScrollY = window.scrollY;
+    let enAttente = false;
 
-        const startPoint = animationSection.offsetTop - window.innerHeight + 100;
-        const endPoint = animationSection.offsetTop + animationSection.offsetHeight;
+    function animer() {
+        enAttente = false;
+        const rect = section.getBoundingClientRect();
+        // progress = 0 quand la section entre par le bas de l'écran, 1 quand elle sort par le haut
+        const total = window.innerHeight + rect.height;
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / total));
 
-        if (currentScrollY > startPoint && currentScrollY < endPoint) {
-            const totalRange = endPoint - startPoint;
-            const progress = Math.max(0, Math.min(1, (currentScrollY - startPoint) / totalRange));
+        pikachu.style.opacity = progress > 0.05 && progress < 0.95 ? 1 : 0;
+        pikachu.style.transform = `translateX(${progress * 85}vw)`;
+        // Le fond défile en sens inverse : effet de parallaxe
+        section.style.backgroundPosition = `${progress * -500}px 0`;
+    }
 
-            const translateX = progress * 85;
-
-            pikachu.style.opacity = progress > 0.05 && progress < 0.95 ? 1 : 0;
-            pikachu.style.transform = `translateX(${translateX}vw)`;
-
-            // NOUVEAU : Déplacer le fond en fonction du scroll
-            // Tu peux ajuster le multiplicateur (ici 500) pour changer la vitesse de défilement du fond
-            const backgroundOffset = progress * -500;
-            animationSection.style.backgroundPosition = `${backgroundOffset}px 0`;
-
-        } else {
-            pikachu.style.opacity = 0;
+    // Un seul calcul par image affichée, même si "scroll" se déclenche plus souvent
+    window.addEventListener("scroll", () => {
+        if (!enAttente) {
+            enAttente = true;
+            requestAnimationFrame(animer);
         }
-    });
+    }, { passive: true });
+
+    animer();
 });

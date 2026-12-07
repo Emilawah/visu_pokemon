@@ -23,9 +23,9 @@
     padding: 4px 10px 4px 4px;
     border: 2px solid transparent;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--c) 18%, white);
+    background: color-mix(in srgb, var(--c) 22%, var(--creme));
     font-size: .8rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--texte);
     cursor: pointer;
     transition: transform .12s ease, border-color .12s ease;
@@ -45,12 +45,13 @@
 }
 
 .type-btn.actif {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--c) 40%, white);
+    border-color: var(--eau);
+    background: color-mix(in srgb, var(--c) 55%, var(--creme));
+    box-shadow: 0 4px 10px -4px rgba(31, 59, 122, .5);
 }
 
 .type-btn.actif2 {
-    border: 2px dashed var(--accent);
+    border: 2px dashed var(--eau);
 }
 
 .options-duel {
@@ -65,6 +66,7 @@
 #bilan {
     margin-top: 16px;
     background: var(--carte);
+    border: 1px solid var(--bordure);
     border-radius: var(--rayon);
     padding: 14px 18px;
     box-shadow: var(--ombre);
@@ -78,6 +80,7 @@
 
 .bilan-titre h2 {
     margin: 0 0 0 4px;
+    color: var(--nuit);
     font-size: 1.3rem;
 }
 
@@ -103,7 +106,7 @@
 
 .b-vert strong { color: var(--vert); }
 .b-rouge strong { color: var(--rouge); }
-.b-noir strong { color: #2f3440; }
+.b-noir strong { color: var(--nuit); }
 
 .note {
     margin: 10px 0 0;
@@ -115,8 +118,8 @@
 .duel-titre {
     font-size: 14px;
     font-weight: 800;
-    fill: var(--texte);
-    letter-spacing: .04em;
+    fill: var(--eau-profonde);
+    letter-spacing: .06em;
 }
 
 .duel-sous-titre {
@@ -130,7 +133,7 @@
 }
 
 .duel-axe {
-    stroke: #9aa1b2;
+    stroke: var(--tres-discret);
     stroke-width: 1.5;
 }
 
@@ -141,7 +144,7 @@
 
 .duel-nom {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     fill: var(--texte);
 }
 
@@ -155,7 +158,16 @@
 }
 
 .duel-ligne:hover .duel-survol {
-    fill: rgba(0, 0, 0, .05);
+    fill: rgba(42, 157, 143, .10);
+}
+
+.duel-ligne.choisi .duel-survol {
+    fill: rgba(233, 185, 58, .22);
+}
+
+.duel-ligne:focus-visible .duel-survol {
+    stroke: var(--lagon);
+    stroke-width: 2;
 }
 
 .val-def,

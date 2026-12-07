@@ -13,48 +13,53 @@
 
 .graduation {
     font-size: 10px;
-    fill: var(--discret);
+    fill: var(--tres-discret);
 }
 
 .etiquette {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 800;
 }
 
 /* Polygone : la distance au centre code le nombre de Pokémon */
 .forme {
-    fill: rgba(230, 57, 70, .25);
-    stroke: var(--accent);
+    fill: var(--lagon);
+    fill-opacity: .22;
+    stroke: var(--lagon);
     stroke-width: 2.5;
     stroke-linejoin: round;
 }
 
 .point {
-    stroke: #fff;
+    stroke: var(--creme);
     stroke-width: 2;
     cursor: pointer;
+}
+
+.point:focus-visible {
+    stroke: var(--eau);
+    stroke-width: 3;
 }
 
 #graphique image {
     transform-box: fill-box;
     transform-origin: center;
     transition: transform .15s ease;
-    cursor: pointer;
 }
 
 #graphique image:hover {
-    transform: scale(1.5);
+    transform: scale(1.4);
 }
 
 #resume {
-    margin-top: 16px;
+    margin: 16px 0 0;
     text-align: center;
     color: var(--discret);
     font-size: .95rem;
 }
 
 #resume strong {
-    color: var(--texte);
+    color: var(--nuit);
 }
 
 @media (max-width: 560px) {

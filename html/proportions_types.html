@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proportions des types · PokéStats</title>
+  <link rel="icon" href="../assets/pokemon-types/eau.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/proportions_types.css">
+</head>
+
+<body>
+  <nav class="barre-nav" aria-label="Navigation principale">
+    <div class="barre-nav-contenu">
+      <a href="../index.html" class="logo" aria-label="PokéStats – accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="#e0482a"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fbf8ee"/><path d="M2 12h20" stroke="#10241b" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#fbf8ee" stroke="#10241b" stroke-width="1.8"/></svg>
+        Poké<span>Stats</span>
+      </a>
+      <div class="liens-nav">
+        <a href="graph_type.html">Types</a>
+        <a href="proportions_types.html" aria-current="page">Proportions</a>
+        <a href="graph_duel.html">Duel</a>
+        <a href="statistiques_base.html">Statistiques</a>
+        <a href="legendaires.html">Légendaires</a>
+        <a href="joueurs.html">Joueurs</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="entete-page">
+    <h1>Proportions des types</h1>
+    <p>Quels types sont les plus courants, et avec quels partenaires se combinent-ils ?
+      <span class="consigne">Survole une case de la matrice, clique pour voir les Pokémon concernés.</span></p>
+  </header>
+
+  <main class="page large">
+    <section class="controles" aria-label="Filtres">
+      <label for="select-gen">Génération</label>
+      <select id="select-gen"></select>
+    </section>
+
+    <section id="chiffres" class="chiffres-cles" aria-live="polite"></section>
+
+    <section class="carte-blanche">
+      <h2 class="titre-bloc">Chaque type : seul ou en duo ?</h2>
+      <p class="sous-titre-bloc">Nombre de Pokémon portant chaque type, en type unique (foncé) ou associé à un second type
+        (clair). Le pourcentage est la part de tous les Pokémon de la sélection : un double type compte pour ses deux types,
+        le total dépasse donc 100 %.</p>
+      <div class="legende-html">
+        <span><i class="pastille" style="background:var(--eau)"></i>Type unique</span>
+        <span><i class="pastille" style="background:var(--lagon-clair)"></i>Double type</span>
+      </div>
+      <div id="barres" class="defilement"></div>
+    </section>
+
+    <section class="carte-blanche">
+      <h2 class="titre-bloc">Les combinaisons de types</h2>
+      <p class="sous-titre-bloc">Chaque case croise deux types : plus elle est foncée, plus la combinaison est fréquente.
+        L'ordre ne compte pas (Plante / Poison = Poison / Plante). Sur la diagonale, les Pokémon à type unique.</p>
+      <div id="legende-matrice" class="legende-html"></div>
+      <div id="matrice" class="defilement" style="--largeur-mini: 560px"></div>
+    </section>
+
+    <section id="details" class="details" hidden aria-live="polite">
+      <h2 id="details-titre"></h2>
+      <div id="details-liste" class="grille-badges"></div>
+    </section>
+
+    <aside class="variables-visuelles">
+      <h2>Variables visuelles utilisées</h2>
+      <ul>
+        <li><strong>Taille</strong> (longueur des barres) : nombre de Pokémon par type. Variable quantitative.</li>
+        <li><strong>Valeur</strong> (foncé / clair) : type unique ou double type. Variable ordonnée et sélective.</li>
+        <li><strong>Position</strong> (ligne × colonne) : la paire de types croisée.</li>
+        <li><strong>Valeur</strong> (crème → bleu nuit) dans la matrice : fréquence de la combinaison. Variable ordonnée.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="pied-page">PokéStats Explorer · projet de visualisation de données · données : pokemon.csv &amp; Limitless TCG</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script type="module" src="../js/proportions_types.js"></script>
+</body>
+
+</html>

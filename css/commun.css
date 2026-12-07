@@ -1,44 +1,70 @@
 /* =====================================================
    commun.css : chargé par TOUTES les pages.
-   Il pilote l'identité du site (couleurs, police, navigation,
-   composants partagés). Chaque page ajoute ensuite son propre
-   fichier CSS (accueil.css, graph_type.css, ...).
+   Charte graphique « Étang de la forêt » : brume crème,
+   vert forêt et mousse, eau bleu nuit, lagon turquoise,
+   lumière dorée et une touche orange « carpe ».
    Changer une variable ici change tout le site.
    ===================================================== */
 
 :root {
-    /* Couleurs de base */
-    --fond: #f6f7fb;
-    --carte: #ffffff;
-    --texte: #1f2430;
-    --discret: #6b7280;
-    --tres-discret: #9ca3af;
-    --bordure: #e5e7eb;
-    --grille: #d9dde7;
+    /* ---- Palette de la charte ---- */
+    --nuit: #10241b;          /* sous-bois, texte fort, navigation */
+    --foret: #1f4a32;
+    --mousse: #6f9a2e;
+    --mousse-claire: #b9d36a;
+    --mousse-pale: #e9f0cc;
+    --eau: #1f3b7a;           /* eau profonde */
+    --eau-profonde: #152a5c;
+    --lagon: #2a9d8f;
+    --lagon-clair: #9fd8cc;
+    --lagon-pale: #dcf1ea;
+    --or: #e9b93a;            /* rayons de lumière */
+    --or-fonce: #c8941c;
+    --or-clair: #f6dc7c;
+    --or-pale: #fbf0c8;
+    --or-texte: #7d5a0c;
+    --carpe: #e0482a;         /* accent : l'orange des carpes */
+    --carpe-fonce: #a8321a;
+    --carpe-pale: #fbe3da;
+    --fleur: #f1a08a;
+    --creme: #fbf8ee;
 
-    /* Couleurs d'accent */
-    --accent: #e63946;
-    --accent-fonce: #b91c1c;
-    --accent-clair: #fef2f2;
-    --jaune: #eab308;
-    --jaune-fonce: #ca8a04;
-    --jaune-texte: #a16207;
-    --jaune-clair: #fefce8;
-    --jaune-bord: #fde68a;
-    --vert: #2f9e5b;
-    --rouge: #d1495b;
+    /* ---- Rôles (utilisés partout) ---- */
+    --fond: #f2eedf;
+    --carte: var(--creme);
+    --texte: #1d2b24;
+    --discret: #56675c;
+    --tres-discret: #84928a;
+    --bordure: #ddd6bd;
+    --grille: #d5cfb8;
 
-    /* Formes */
-    --rayon: 12px;
-    --rayon-grand: 24px;
-    --ombre: 0 1px 4px rgba(0, 0, 0, .08);
-    --ombre-forte: 0 10px 25px -5px rgba(0, 0, 0, .12);
-    --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --accent: var(--carpe);
+    --accent-fonce: var(--carpe-fonce);
+    --accent-clair: var(--carpe-pale);
+    --jaune: var(--or);
+    --jaune-fonce: var(--or-fonce);
+    --jaune-texte: var(--or-texte);
+    --jaune-clair: var(--or-pale);
+    --jaune-bord: var(--or-clair);
+    --vert: #3f8f4e;
+    --rouge: var(--carpe);
+
+    /* ---- Formes ---- */
+    --rayon: 14px;
+    --rayon-grand: 28px;
+    --ombre: 0 1px 2px rgba(16, 36, 27, .06), 0 4px 14px -6px rgba(16, 36, 27, .18);
+    --ombre-forte: 0 18px 36px -14px rgba(16, 36, 27, .35);
+    --police: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --police-titre: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 /* ---------- Base ---------- */
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -52,30 +78,71 @@ body {
     overflow-x: hidden;
 }
 
+/* Grain « peinture » très léger posé sur toute la page */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: .07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
 a {
     color: inherit;
     text-decoration: none;
 }
 
 button,
-select {
+select,
+input {
     font: inherit;
 }
 
 select {
-    padding: 7px 12px;
-    border-radius: 8px;
+    padding: 8px 34px 8px 12px;
+    border-radius: 10px;
     border: 1px solid var(--grille);
-    background: #fff;
+    background: var(--creme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2356675c'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+    color: var(--texte);
+    cursor: pointer;
+    appearance: none;
+}
+
+select:hover {
+    border-color: var(--lagon);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--lagon);
     cursor: pointer;
 }
 
-select:focus-visible,
-input:focus-visible,
-button:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--accent);
+:focus-visible {
+    outline: 3px solid var(--lagon);
     outline-offset: 2px;
+}
+
+svg :focus-visible {
+    outline: none;
+}
+
+svg [tabindex]:focus-visible > :first-child,
+svg [tabindex]:focus-visible:not(g) {
+    stroke: var(--lagon);
+    stroke-width: 3px;
 }
 
 [hidden] {
@@ -86,11 +153,12 @@ a:focus-visible {
 .barre-nav {
     position: sticky;
     top: 0;
-    z-index: 50;
-    padding: 18px 16px;
-    background: rgba(255, 255, 255, .85);
+    z-index: 1100;
+    padding: 12px 16px;
+    background: rgba(16, 36, 27, .94);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--bordure);
+    color: var(--creme);
+    border-bottom: 1px solid rgba(185, 211, 106, .18);
 }
 
 .barre-nav-contenu {
@@ -99,106 +167,135 @@ a:focus-visible {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 10px 24px;
+    flex-wrap: wrap;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    font-size: 1.25rem;
+    font-family: var(--police-titre);
+    font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: -.02em;
+    color: var(--creme);
 }
 
 .logo span {
-    color: var(--accent);
+    color: var(--or);
 }
 
 .logo svg {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     margin-right: 8px;
 }
 
 .liens-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 24px;
+    gap: 4px;
 }
 
-.liens-nav a,
-.lien-retour {
+.liens-nav a {
+    padding: 6px 12px;
+    border-radius: 999px;
     font-size: .9rem;
-    font-weight: 600;
-    color: var(--discret);
-    transition: color .2s;
+    font-weight: 700;
+    color: rgba(251, 248, 238, .75);
+    transition: color .2s, background-color .2s;
 }
 
-.liens-nav a:hover,
-.lien-retour:hover {
-    color: var(--accent);
+.liens-nav a:hover {
+    color: var(--creme);
+    background: rgba(185, 211, 106, .14);
 }
 
-.lien-retour {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+.liens-nav a[aria-current="page"] {
+    color: var(--nuit);
+    background: var(--or);
 }
 
-.lien-retour svg {
-    width: 20px;
-    height: 20px;
-    transition: transform .2s;
-}
+@media (max-width: 760px) {
+    .barre-nav-contenu {
+        justify-content: center;
+    }
 
-.lien-retour:hover svg {
-    transform: translateX(-4px);
+    .liens-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+        mask-image: linear-gradient(to right, #000 88%, transparent);
+    }
+
+    .liens-nav a {
+        white-space: nowrap;
+    }
 }
 
 /* ---------- Mise en page des pages de visualisation ---------- */
 .entete-page {
+    position: relative;
     text-align: center;
-    padding: 32px 16px 8px;
+    padding: 44px 16px 56px;
+    color: var(--creme);
+    background:
+        radial-gradient(ellipse 60% 120% at 80% -20%, rgba(246, 220, 124, .35), transparent 60%),
+        linear-gradient(180deg, var(--foret) 0%, var(--eau) 100%);
+}
+
+/* Bord ondulé comme la surface de l'eau */
+.entete-page::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 24px;
+    background: var(--fond);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q15 4 30 12 T60 12 T90 12 T120 12 V24 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 24px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q15 4 30 12 T60 12 T90 12 T120 12 V24 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 24px;
 }
 
 .entete-page h1 {
-    margin: 0 0 8px;
-    font-size: 1.9rem;
-    letter-spacing: -.02em;
+    margin: 0 0 10px;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
 }
 
 .entete-page p {
     margin: 0 auto;
     max-width: 680px;
-    color: var(--discret);
-    line-height: 1.5;
+    color: rgba(251, 248, 238, .85);
+    line-height: 1.55;
 }
 
 .entete-page .consigne {
     display: block;
-    margin-top: 6px;
-    font-weight: 600;
-    color: var(--jaune-texte);
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--or-clair);
 }
 
 .page {
     width: 100%;
-    max-width: 700px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 16px 16px 48px;
+    padding: 8px 16px 56px;
 }
 
 .page.large {
     max-width: 1100px;
 }
 
-/* Bloc blanc arrondi qui contient un graphique */
+/* Bloc crème arrondi qui contient un graphique */
 .carte-blanche {
     margin-top: 16px;
     background: var(--carte);
-    border-radius: var(--rayon);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-grand);
     box-shadow: var(--ombre);
-    padding: 12px;
+    padding: 16px;
 }
 
 /* "> svg" : seulement le graphique principal, pas les SVG internes (ex. calque Leaflet de la carte) */
@@ -206,6 +303,19 @@ a:focus-visible {
     width: 100%;
     height: auto;
     display: block;
+}
+
+.titre-bloc {
+    margin: 4px 4px 4px;
+    font-size: 1.2rem;
+    color: var(--nuit);
+}
+
+.sous-titre-bloc {
+    margin: 0 4px 12px;
+    font-size: .9rem;
+    color: var(--discret);
+    line-height: 1.5;
 }
 
 /* Barre de contrôles (menus déroulants, boutons) */
@@ -216,31 +326,94 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     background: var(--carte);
+    border: 1px solid var(--bordure);
     padding: 14px 18px;
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
 }
 
 .controles label {
-    font-weight: 600;
+    font-weight: 700;
     font-size: .9rem;
+    color: var(--nuit);
+}
+
+.controles .case {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* Chiffres clés */
+.chiffres-cles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.chiffre {
+    padding: 14px 16px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.chiffre-valeur {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--eau);
+    line-height: 1.15;
+}
+
+.chiffre-libelle {
+    font-size: .85rem;
+    color: var(--discret);
+}
+
+/* Légende HTML sous un graphique */
+.legende-html {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    margin: 0 4px 10px;
+    font-size: .85rem;
+    color: var(--discret);
+}
+
+.legende-html span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pastille {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
 }
 
 /* Encadré "Variables visuelles utilisées" présent sous chaque graphique */
 .variables-visuelles {
     margin-top: 16px;
-    padding: 14px 18px;
-    background: var(--carte);
-    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    background: var(--lagon-pale);
+    border-left: 5px solid var(--lagon);
     border-radius: var(--rayon);
-    box-shadow: var(--ombre);
     font-size: .9rem;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 .variables-visuelles h2 {
     margin: 0 0 6px;
-    font-size: 1rem;
+    font-size: 1.05rem;
+    color: var(--eau-profonde);
 }
 
 .variables-visuelles ul {
@@ -250,8 +423,88 @@ a:focus-visible {
 
 .note-source {
     margin-top: 32px;
-    font-size: .75rem;
+    font-size: .78rem;
     color: var(--tres-discret);
+}
+
+/* Badges de noms de Pokémon */
+.grille-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge-nom {
+    padding: 7px 14px;
+    background: var(--or-pale);
+    color: var(--or-texte);
+    border: 1px solid var(--or-clair);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .92rem;
+    transition: transform .2s, background-color .2s;
+}
+
+.badge-nom:hover {
+    background: var(--or-clair);
+    transform: translateY(-2px);
+}
+
+.vide {
+    color: var(--discret);
+    font-style: italic;
+}
+
+/* Bloc de détails qui s'ouvre sous un graphique */
+.details {
+    margin-top: 16px;
+    padding: 20px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-grand);
+    box-shadow: var(--ombre);
+}
+
+.details h2 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+}
+
+.details h2 span {
+    font-family: var(--police);
+    font-size: .95rem;
+    font-weight: 400;
+    color: var(--tres-discret);
+}
+
+/* ---------- Axes D3 (couleurs de la charte) ---------- */
+.axe-graphique .domain {
+    stroke: var(--grille);
+}
+
+.axe-graphique .tick line {
+    stroke: var(--grille);
+}
+
+.axe-graphique text {
+    fill: var(--discret);
+    font-family: var(--police);
+}
+
+.grille line {
+    stroke: var(--grille);
+    stroke-opacity: .6;
+    stroke-dasharray: 2 4;
+}
+
+.grille .domain {
+    display: none;
+}
+
+.axe-titre {
+    fill: var(--discret);
+    font-weight: 700;
+    font-size: 12px;
 }
 
 /* ---------- Infobulle (une seule pour tout le site) ---------- */
@@ -259,17 +512,18 @@ a:focus-visible {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 100;
+    z-index: 1200;
     pointer-events: none;
     opacity: 0;
     transition: opacity .12s;
     max-width: 280px;
-    background: #1f2430;
-    color: #fff;
-    padding: 8px 10px;
-    border-radius: 8px;
+    background: var(--eau-profonde);
+    color: var(--creme);
+    padding: 10px 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px -8px rgba(21, 42, 92, .55);
     font-size: .85rem;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 .titre-infobulle {
@@ -277,7 +531,7 @@ a:focus-visible {
     align-items: center;
     gap: 6px;
     margin-bottom: 4px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .icone-infobulle {
@@ -287,12 +541,12 @@ a:focus-visible {
 
 .infobulle-valeur {
     font-size: 1.05rem;
-    font-weight: 700;
-    color: #fde047;
+    font-weight: 800;
+    color: var(--or-clair);
 }
 
 .infobulle-note {
-    opacity: .7;
+    opacity: .75;
     font-size: .78rem;
 }
 
@@ -307,25 +561,60 @@ a:focus-visible {
     margin: 24px;
     padding: 24px;
     text-align: center;
-    color: var(--accent-fonce);
-    background: var(--accent-clair);
-    border: 1px solid #fecaca;
+    color: var(--carpe-fonce);
+    background: var(--carpe-pale);
+    border: 1px solid var(--fleur);
     border-radius: var(--rayon);
 }
 
 /* ---------- Pied de page ---------- */
 .pied-page {
     margin-top: auto;
-    padding: 32px 16px;
+    padding: 28px 16px;
     text-align: center;
     font-size: .85rem;
-    color: var(--tres-discret);
-    background: var(--carte);
-    border-top: 1px solid var(--bordure);
+    color: rgba(251, 248, 238, .7);
+    background: var(--nuit);
+}
+
+.pied-page a {
+    color: var(--or-clair);
 }
 
 @media (max-width: 560px) {
-    .entete-page h1 {
-        font-size: 1.4rem;
+    .carte-blanche {
+        padding: 10px;
+        border-radius: var(--rayon);
+    }
+
+    .chiffres-cles {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .chiffre-valeur {
+        font-size: 1.25rem;
+    }
+}
+
+/* Graphiques larges : sur petit écran on garde une taille lisible
+   et on fait défiler horizontalement dans le bloc */
+.defilement {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+    .defilement > svg {
+        min-width: var(--largeur-mini, 600px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }

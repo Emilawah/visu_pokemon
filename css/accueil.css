@@ -2,16 +2,63 @@
    accueil.css : page d'accueil (index.html)
    ===================================================== */
 
-/* ---------- Section d'introduction ---------- */
+/* ---------- Section d'introduction : l'étang dans la forêt ---------- */
 .hero {
     position: relative;
-    padding: 96px 16px 128px;
+    padding: 104px 16px 136px;
     overflow: hidden;
-    background-image: radial-gradient(var(--bordure) 1px, transparent 1px);
-    background-size: 20px 20px;
+    color: var(--creme);
+    background:
+        radial-gradient(ellipse 50% 40% at 50% 115%, rgba(42, 157, 143, .55), transparent 70%),
+        linear-gradient(180deg, var(--nuit) 0%, var(--foret) 32%, var(--eau) 78%, var(--eau-profonde) 100%);
+}
+
+/* Rayons de lumière qui traversent les feuillages */
+.rayons {
+    position: absolute;
+    inset: -20% -10% 0;
+    background:
+        linear-gradient(105deg, transparent 38%, rgba(246, 220, 124, .16) 44%, transparent 50%),
+        linear-gradient(112deg, transparent 55%, rgba(246, 220, 124, .12) 60%, transparent 66%),
+        linear-gradient(98deg, transparent 20%, rgba(185, 211, 106, .10) 26%, transparent 31%);
+    pointer-events: none;
+    animation: lueur 9s ease-in-out infinite alternate;
+}
+
+@keyframes lueur {
+    from { opacity: .7; }
+    to { opacity: 1; }
+}
+
+/* Bulles qui remontent à la surface */
+.bulles span {
+    position: absolute;
+    bottom: -20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(251, 248, 238, .55);
+    box-shadow: inset -2px -2px 0 rgba(42, 157, 143, .4);
+    animation: bulle 11s linear infinite;
+}
+
+.bulles span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.bulles span:nth-child(2) { left: 18%; width: 6px; height: 6px; animation-delay: 3s; animation-duration: 9s; }
+.bulles span:nth-child(3) { left: 31%; width: 14px; height: 14px; animation-delay: 6s; }
+.bulles span:nth-child(4) { left: 66%; width: 7px; height: 7px; animation-delay: 1.5s; animation-duration: 10s; }
+.bulles span:nth-child(5) { left: 78%; animation-delay: 4.5s; }
+.bulles span:nth-child(6) { left: 88%; width: 5px; height: 5px; animation-delay: 7.5s; animation-duration: 8s; }
+.bulles span:nth-child(7) { left: 94%; width: 12px; height: 12px; animation-delay: 2s; animation-duration: 13s; }
+
+@keyframes bulle {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translate(12px, -300px); }
+    100% { transform: translate(-6px, -620px); opacity: 0; }
 }
 
 .hero-contenu {
+    position: relative;
     max-width: 900px;
     margin: 0 auto;
     text-align: center;
@@ -20,24 +67,24 @@
 .badge-maj {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 24px;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 999px;
-    border: 1px solid #fee2e2;
-    background: var(--accent-clair);
-    color: var(--accent-fonce);
+    border: 1px solid rgba(246, 220, 124, .45);
+    background: rgba(16, 36, 27, .45);
+    color: var(--or-clair);
     font-size: .875rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-/* Petit point rouge qui "pulse" */
+/* Petit point qui "pulse" comme une luciole */
 .point-pulse {
     position: relative;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--or);
 }
 
 .point-pulse::after {
@@ -45,28 +92,28 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 1s cubic-bezier(0, 0, .2, 1) infinite;
+    background: var(--or);
+    animation: pulse 1.4s cubic-bezier(0, 0, .2, 1) infinite;
 }
 
 @keyframes pulse {
     75%,
     100% {
-        transform: scale(2.2);
+        transform: scale(2.4);
         opacity: 0;
     }
 }
 
 .hero h1 {
     margin: 0 0 24px;
-    font-size: clamp(2.6rem, 7vw, 4.5rem);
-    font-weight: 800;
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
     line-height: 1.05;
-    letter-spacing: -.03em;
+    color: var(--creme);
+    text-wrap: balance;
 }
 
 .texte-degrade {
-    background: linear-gradient(to right, #ef4444, #dc2626);
+    background: linear-gradient(90deg, var(--or-clair), var(--or) 45%, var(--carpe));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -76,8 +123,8 @@
     max-width: 640px;
     margin: 0 auto 40px;
     font-size: 1.15rem;
-    line-height: 1.6;
-    color: var(--discret);
+    line-height: 1.65;
+    color: rgba(251, 248, 238, .85);
 }
 
 .boutons-hero {
@@ -92,16 +139,16 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 16px 32px;
+    padding: 15px 30px;
     border-radius: 999px;
-    border: 2px solid var(--accent);
-    font-size: 1.1rem;
-    font-weight: 700;
-    transition: transform .2s, background-color .2s;
+    border: 2px solid var(--carpe);
+    font-size: 1.05rem;
+    font-weight: 800;
+    transition: transform .2s, background-color .2s, color .2s;
 }
 
 .btn:hover {
-    transform: scale(1.05);
+    transform: translateY(-2px) scale(1.03);
 }
 
 .btn svg {
@@ -110,22 +157,25 @@
 }
 
 .btn-plein {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 10px 15px -3px rgba(230, 57, 70, .3);
+    background: var(--carpe);
+    color: var(--creme);
+    box-shadow: 0 12px 24px -10px rgba(224, 72, 42, .7);
 }
 
 .btn-plein:hover {
-    background: var(--accent-fonce);
+    background: var(--carpe-fonce);
+    border-color: var(--carpe-fonce);
 }
 
 .btn-contour {
-    background: #fff;
-    color: var(--accent);
+    border-color: rgba(251, 248, 238, .7);
+    background: rgba(16, 36, 27, .25);
+    color: var(--creme);
 }
 
 .btn-contour:hover {
-    background: var(--accent-clair);
+    background: var(--creme);
+    color: var(--eau-profonde);
 }
 
 /* ---------- Pikachu qui court au défilement ---------- */
@@ -133,16 +183,19 @@
     position: relative;
     width: 100%;
     height: 30vh;
+    min-height: 180px;
     overflow: hidden;
-    background: #f9fafb url("../assets/foret_tuilable.png") repeat-x;
+    background: var(--foret) url("../assets/foret_tuilable.webp") repeat-x;
     background-size: auto 100%;
+    box-shadow: inset 0 14px 20px -12px rgba(16, 36, 27, .8);
 }
 
 #moving-pikachu {
     position: absolute;
     left: 0;
-    top: 30%;
-    height: 20vh;
+    bottom: 8%;
+    height: 18vh;
+    min-height: 100px;
     width: auto;
     opacity: 0;
     transition: transform .2s ease-out, opacity .3s ease-in-out;
@@ -150,9 +203,8 @@
 
 /* ---------- Cartes vers les visualisations ---------- */
 .fonctionnalites {
-    padding: 80px 16px;
-    background: var(--carte);
-    border-top: 1px solid var(--bordure);
+    padding: 80px 16px 96px;
+    background: var(--fond);
 }
 
 .fonctionnalites-contenu {
@@ -162,12 +214,13 @@
 
 .fonctionnalites-titre {
     text-align: center;
-    margin-bottom: 64px;
+    margin-bottom: 56px;
 }
 
 .fonctionnalites-titre h2 {
-    margin: 0 0 16px;
-    font-size: 1.9rem;
+    margin: 0 0 12px;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--nuit);
 }
 
 .fonctionnalites-titre p {
@@ -178,27 +231,30 @@
 
 .grille-cartes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
 }
 
 .carte-lien {
     display: block;
-    padding: 32px;
-    background: #f9fafb;
+    padding: 28px;
+    background: var(--carte);
     border: 1px solid var(--bordure);
-    border-radius: 16px;
-    transition: transform .3s, box-shadow .3s;
+    border-radius: var(--rayon-grand);
+    box-shadow: var(--ombre);
+    transition: transform .3s, box-shadow .3s, border-color .3s;
 }
 
 .carte-lien:hover {
     transform: translateY(-4px);
     box-shadow: var(--ombre-forte);
+    border-color: var(--mousse-claire);
 }
 
 .carte-lien h3 {
-    margin: 0 0 12px;
-    font-size: 1.2rem;
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: var(--nuit);
 }
 
 .carte-lien p {
@@ -211,10 +267,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
-    margin-bottom: 24px;
-    border-radius: 12px;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+    border-radius: 16px;
 }
 
 .icone-carte svg {
@@ -222,7 +278,9 @@
     height: 28px;
 }
 
-.icone-carte.bleu { background: #dbeafe; color: #2563eb; }
-.icone-carte.rouge { background: #fee2e2; color: #dc2626; }
-.icone-carte.jaune { background: #fef9c3; color: var(--jaune-fonce); }
-.icone-carte.vert { background: #dcfce7; color: #16a34a; }
+.icone-carte.lagon { background: var(--lagon-pale); color: var(--lagon); }
+.icone-carte.eau { background: #dfe6f5; color: var(--eau); }
+.icone-carte.carpe { background: var(--carpe-pale); color: var(--carpe); }
+.icone-carte.mousse { background: var(--mousse-pale); color: var(--mousse); }
+.icone-carte.or { background: var(--or-pale); color: var(--or-fonce); }
+.icone-carte.foret { background: #dbe8dc; color: var(--foret); }

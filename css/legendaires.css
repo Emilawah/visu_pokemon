@@ -2,75 +2,35 @@
    legendaires.css : diagramme en barres des légendaires
    ===================================================== */
 
-.axe-graphique text {
-    fill: var(--discret);
-}
-
-.axe-titre {
-    fill: #4b5563;
-    font-weight: 600;
-}
-
-.grille line {
-    stroke: #f3f4f6;
-}
-
 .bar {
-    fill: var(--jaune);
+    fill: var(--or);
     cursor: pointer;
     transition: fill .2s;
 }
 
 .bar:hover,
 .bar.active {
-    fill: var(--jaune-fonce);
+    fill: var(--or-fonce);
+}
+
+.bar:focus-visible {
+    stroke: var(--eau);
+    stroke-width: 3;
 }
 
 /* Quand une barre est choisie, les autres s'éclaircissent (valeur = sélective) */
 .graphique-selection .bar:not(.active):not(:hover) {
-    fill: #fef08a;
+    fill: #f0d98f;
 }
 
-/* ---------- Liste des noms ---------- */
-#legendary-details {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--bordure);
+.valeur-barre {
+    font-size: 13px;
+    font-weight: 800;
+    fill: var(--or-texte);
+    pointer-events: none;
 }
 
-#details-title {
-    margin: 0 0 20px;
-    font-size: 1.4rem;
-}
-
-#details-title span {
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--tres-discret);
-}
-
-#details-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.badge-nom {
-    padding: 8px 16px;
-    background: var(--jaune-clair);
-    color: var(--jaune-texte);
-    border: 1px solid #fef08a;
-    border-radius: var(--rayon);
+.axe-graphique .nom-region {
+    fill: var(--tres-discret);
     font-weight: 600;
-    transition: transform .2s, background-color .2s;
-}
-
-.badge-nom:hover {
-    background: #fef9c3;
-    transform: translateY(-2px);
-}
-
-.vide {
-    color: var(--discret);
-    font-style: italic;
 }

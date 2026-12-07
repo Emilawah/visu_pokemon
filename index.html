@@ -4,54 +4,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PokéStats Explorer - Accueil</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <title>PokéStats Explorer · Accueil</title>
+    <link rel="icon" href="assets/pokemon-types/eau.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/commun.css">
     <link rel="stylesheet" href="css/accueil.css">
 </head>
 
 <body>
 
-    <nav class="barre-nav">
+    <nav class="barre-nav" aria-label="Navigation principale">
         <div class="barre-nav-contenu">
-            <div class="logo">
-                <!-- Icône Pokéball simplifiée -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ef4444"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path>
-                    <path d="M2 12h8"></path>
-                    <path d="M14 12h8"></path>
-                </svg>
+            <a href="index.html" class="logo" aria-label="PokéStats – accueil">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="#e0482a"/><path d="M2 12a10 10 0 0 0 20 0z" fill="#fbf8ee"/><path d="M2 12h20" stroke="#10241b" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#fbf8ee" stroke="#10241b" stroke-width="1.8"/></svg>
                 Poké<span>Stats</span>
-            </div>
+            </a>
             <div class="liens-nav">
-                <a href="html/graph_type.html">Le graphe de type</a>
-                <a href="html/graph_duel.html">Le duel des types</a>
+                <a href="html/graph_type.html">Types</a>
+                <a href="html/proportions_types.html">Proportions</a>
+                <a href="html/graph_duel.html">Duel</a>
+                <a href="html/statistiques_base.html">Statistiques</a>
+                <a href="html/legendaires.html">Légendaires</a>
+                <a href="html/joueurs.html">Joueurs</a>
             </div>
         </div>
     </nav>
 
     <main>
-        <!-- Section d'introduction -->
+        <!-- Section d'introduction : un étang dans la forêt -->
         <section class="hero">
+            <div class="rayons" aria-hidden="true"></div>
+            <div class="bulles" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
             <div class="hero-contenu">
                 <div class="badge-maj">
                     <span class="point-pulse"></span>
-                    Données à jour - Génération 9
+                    Données à jour · Génération 9
                 </div>
 
-                <h1>Explorez les données de l'univers <span class="texte-degrade">Pokémon</span></h1>
+                <h1>Plongez dans les données de l'univers <span class="texte-degrade">Pokémon</span></h1>
 
                 <p>
-                    Plongez dans l'analyse de plus de 1000 créatures. Découvrez la répartition des types, étudiez les
-                    statistiques de base et analysez l'évolution de la franchise.
+                    Plus de 1 000 créatures à explorer : la répartition des types, leurs forces et faiblesses,
+                    l'évolution des statistiques, les légendaires et les joueurs du monde entier.
                 </p>
 
                 <div class="boutons-hero">
                     <a href="html/graph_type.html" class="btn btn-plein">
-                        Accéder au graphe de type
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        Explorer les types
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd"
                                 d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
                                 clip-rule="evenodd" />
@@ -63,72 +67,80 @@
         </section>
 
         <!-- Pikachu qui court pendant le défilement -->
-        <section id="pikachu-animation-section">
-            <img id="moving-pikachu" src="assets/pika.gif" alt="Pikachu qui court">
+        <section id="pikachu-animation-section" aria-hidden="true">
+            <img id="moving-pikachu" src="assets/pika.gif" alt="">
         </section>
 
         <!-- Liens vers les visualisations -->
         <section class="fonctionnalites">
             <div class="fonctionnalites-contenu">
                 <div class="fonctionnalites-titre">
-                    <h2>Tout ce que vous devez savoir</h2>
-                    <p>Une vue d'ensemble complète et interactive des statistiques clés de la franchise.</p>
+                    <h2>Six façons d'explorer le Pokédex</h2>
+                    <p>Des visualisations interactives : survolez, cliquez, changez de génération.</p>
                 </div>
 
                 <div class="grille-cartes">
 
-                    <a href="html/proportions_types.html" class="carte-lien">
-                        <div class="icone-carte bleu">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                    <a href="html/graph_type.html" class="carte-lien">
+                        <div class="icone-carte lagon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 6.2-3.2 10H6.7l-3.2-10L12 3z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8l3.5 3-1.5 4h-4l-1.5-4L12 8z" />
                             </svg>
                         </div>
-                        <h3>Proportions des Types</h3>
-                        <p>Visualisez la répartition exacte des types (Eau, Feu, Plante...) et la fréquence des doubles
-                            types.</p>
+                        <h3>Les types par génération</h3>
+                        <p>Un graphique en araignée pour voir quels types dominent chaque région.</p>
+                    </a>
+
+                    <a href="html/proportions_types.html" class="carte-lien">
+                        <div class="icone-carte eau">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                            </svg>
+                        </div>
+                        <h3>Proportions des types</h3>
+                        <p>La part de chaque type, seul ou en duo, et la matrice de toutes les combinaisons.</p>
+                    </a>
+
+                    <a href="html/graph_duel.html" class="carte-lien">
+                        <div class="icone-carte carpe">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3>Le duel des types</h3>
+                        <p>Forces et faiblesses d'un type, ou d'un double type, face aux 18 autres.</p>
                     </a>
 
                     <a href="html/statistiques_base.html" class="carte-lien">
-                        <div class="icone-carte rouge">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        <div class="icone-carte mousse">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                             </svg>
                         </div>
-                        <h3>Statistiques de Base</h3>
-                        <p>Analysez les moyennes de PV, Attaque, Défense, et Vitesse à travers les différentes
-                            générations.</p>
+                        <h3>Statistiques de base</h3>
+                        <p>PV, Attaque, Défense, Vitesse… les Pokémon sont-ils devenus plus forts ?</p>
                     </a>
 
                     <a href="html/legendaires.html" class="carte-lien">
-                        <div class="icone-carte jaune">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        <div class="icone-carte or">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                             </svg>
                         </div>
-                        <h3>Les Légendaires</h3>
-                        <p>Découvrez la proportion de créatures uniques, légendaires et fabuleuses dans le Pokédex
-                            national.</p>
+                        <h3>Les légendaires</h3>
+                        <p>Combien de légendaires chaque génération a-t-elle apportés, et lesquels ?</p>
                     </a>
 
                     <a href="html/joueurs.html" class="carte-lien">
-                        <div class="icone-carte vert">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        <div class="icone-carte foret">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                             </svg>
                         </div>
-                        <h3>Les Joueurs</h3>
-                        <p>Consultez les estimations du nombre total de joueurs à travers tous les jeux de la
-                            franchise.</p>
+                        <h3>Les joueurs</h3>
+                        <p>Une carte du monde des participants aux grands tournois du JCC Pokémon.</p>
                     </a>
 
                 </div>
@@ -136,7 +148,7 @@
         </section>
     </main>
 
-    <footer class="pied-page">&copy; 2026 PokéStats Explorer.</footer>
+    <footer class="pied-page">PokéStats Explorer · projet de visualisation de données · données : pokemon.csv &amp; Limitless TCG</footer>
 
     <script src="js/script-pika.js"></script>
 
