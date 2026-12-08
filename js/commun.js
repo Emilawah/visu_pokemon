@@ -117,7 +117,10 @@ export function creerInfobulle() {
 
     function placer(event) {
         let x, y;
-        if (event && event.clientX !== undefined && !(event.clientX === 0 && event.clientY === 0)) {
+        // Événement souris : il a une position (clientX/clientY).
+        // Événement clavier (focus) : pas de position utile (0, 0), on prend celle de l'élément.
+        const souris = event && event.clientX !== undefined && !(event.clientX === 0 && event.clientY === 0);
+        if (souris) {
             x = event.clientX; y = event.clientY;
         } else {
             const r = (event?.currentTarget ?? event?.target)?.getBoundingClientRect?.();
@@ -167,6 +170,27 @@ export function brancherInfobulle(selection, infobulle, contenu) {
         .on("mousemove.info", event => infobulle.deplacer(event))
         .on("mouseleave.info blur.info", () => infobulle.cacher());
     return selection;
+}
+
+// Si l'image d'une icône est introuvable, on la cache au lieu d'afficher une image cassée
+export function masquerSiErreur(selection) {
+    return selection.on("error", function () { d3.select(this).attr("display", "none"); });
+}
+
+// ---------- Aides pour les pages ----------
+// Liste triée des générations présentes dans les données : [1, 2, ..., 9]
+export const listeGenerations = pokemon =>
+    [...new Set(pokemon.map(d => d.generation))].sort((a, b) => a - b);
+
+// Renvoie une fonction qui crée la transition d'un rendu :
+// instantanée au premier affichage, animée ensuite (quand on change un filtre).
+export function creerTransitions(duree) {
+    let premiere = true;
+    return () => {
+        const t = d3.transition().duration(premiere ? 0 : duree).ease(d3.easeCubicInOut);
+        premiere = false;
+        return t;
+    };
 }
 
 // Remplit un <select> de générations (avec l'option "Toutes")

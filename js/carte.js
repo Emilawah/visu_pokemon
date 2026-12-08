@@ -162,7 +162,7 @@ function demarrer(lignes, tournois) {
                             ? `${d.membres.length} pays regroupés, ${d.joueurs} joueurs : zoomer`
                             : `${d.membres[0].pays}, ${d.joueurs} joueurs : voir les tournois`))
                         .on("focus", afficherInfobulle)
-                        .on("blur", cacherInfobulle);
+                        .on("blur", () => infobulle.cacher());
                     g.append("circle").attr("r", 0);
                     g.append("text")
                         .attr("text-anchor", "middle")
@@ -180,8 +180,8 @@ function demarrer(lignes, tournois) {
             .attr("transform", d => `translate(${d.x},${d.y})`)
             .sort((a, b) => b.joueurs - a.joueurs) // les petites bulles passent devant
             .on("mouseover", afficherInfobulle)
-            .on("mousemove", deplacerInfobulle)
-            .on("mouseout", cacherInfobulle)
+            .on("mousemove", event => infobulle.deplacer(event))
+            .on("mouseout", () => infobulle.cacher())
             .on("click", cliquerBulle)
             .call(g => g.select("circle").transition(t)
                 .attr("r", d => Math.max(4, r(d.joueurs)))
@@ -215,17 +215,9 @@ function demarrer(lignes, tournois) {
         `);
     }
 
-    function deplacerInfobulle(event) {
-        infobulle.deplacer(event);
-    }
-
-    function cacherInfobulle() {
-        infobulle.cacher();
-    }
-
     function cliquerBulle(event, d) {
         event.stopPropagation();
-        cacherInfobulle();
+        infobulle.cacher();
 
         if (d.membres.length > 1) {
             // Cluster : on zoome sur les pays qu'il contient pour les séparer

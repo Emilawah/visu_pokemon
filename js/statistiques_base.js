@@ -5,14 +5,23 @@
 // =====================================================================
 import {
     STATS, NOMS_GEN, echapper, decimal, libelleGen,
-    chargerPokemon, afficherErreur, creerInfobulle, brancherInfobulle, rendreActivable
+    chargerPokemon, afficherErreur, creerInfobulle, brancherInfobulle, rendreActivable,
+    listeGenerations, creerTransitions
 } from "./commun.js";
 
 const infobulle = creerInfobulle();
 const TOUTES_STATS = ["Total", ...STATS];
-const LIBELLES = { Total: "Total des statistiques", PV: "Points de vie (PV)", "Atq. Spé.": "Attaque spéciale", "Déf. Spé.": "Défense spéciale" };
+const LIBELLES = {
+    Total: "Total des statistiques",
+    PV: "Points de vie (PV)",
+    "Atq. Spé.": "Attaque spéciale",
+    "Déf. Spé.": "Défense spéciale"
+};
 const libelleStat = s => LIBELLES[s] ?? s;
 const arrondi = d3.format(".0f");
+// Une ligne "libellé ........ valeur" dans l'infobulle
+const ligneInfo = (libelle, valeur) =>
+    `<div class="infobulle-ligne"><span>${libelle}</span><strong>${valeur}</strong></div>`;
 
 // ---------------------------------------------------------------------
 // Graphique 1 : évolution
@@ -70,21 +79,27 @@ function resumer(liste, stat) {
 }
 
 chargerPokemon().then(pokemon => {
-    const generations = [...new Set(pokemon.map(d => d.generation))].sort((a, b) => a - b);
+    const generations = listeGenerations(pokemon);
     x.domain(generations);
 
     d3.select("#select-stat").selectAll("option").data(TOUTES_STATS).join("option")
         .attr("value", d => d).text(libelleStat);
 
-    let premierRendu = true;
+    const transition = creerTransitions(650);
 
+    // Lit les filtres, puis redessine les deux graphiques
     function dessiner() {
         const stat = d3.select("#select-stat").property("value");
         const avecLegendaires = d3.select("#case-legendaires").property("checked");
         const liste = avecLegendaires ? pokemon : pokemon.filter(d => !d.legendaire);
-        const t = d3.transition().duration(premierRendu ? 0 : 650).ease(d3.easeCubicInOut);
-        premierRendu = false;
+        const t = transition();
 
+        dessinerEvolution(liste, stat, avecLegendaires, t);
+        dessinerTableau(liste, stat, t);
+    }
+
+    // Graphique 1 : moyenne, médiane et quartiles de la statistique, génération par génération
+    function dessinerEvolution(liste, stat, avecLegendaires, t) {
         const parGen = generations.map(gen => ({ gen, ...resumer(liste.filter(d => d.generation === gen), stat) }));
         const moyenneGlobale = d3.mean(liste, d => d[stat]);
 
@@ -97,7 +112,8 @@ chargerPokemon().then(pokemon => {
         const marge = (haut - bas) * 0.12;
         y.domain([Math.max(0, bas - marge), haut + marge]).nice();
 
-        gGrilleE.transition(t).call(d3.axisLeft(y).ticks(6).tickSize(-(E.largeur - E.marge.gauche - E.marge.droite)).tickFormat(""));
+        const largeurUtile = E.largeur - E.marge.gauche - E.marge.droite;
+        gGrilleE.transition(t).call(d3.axisLeft(y).ticks(6).tickSize(-largeurUtile).tickFormat(""));
         gAxeY.transition(t).call(d3.axisLeft(y).ticks(6).tickSizeOuter(0));
         gAxeX.call(d3.axisBottom(x).tickSizeOuter(0).tickFormat(g => `Gén. ${g}`))
             .call(a => a.selectAll(".tick text").attr("font-size", 12).attr("font-weight", 700))
@@ -145,16 +161,15 @@ chargerPokemon().then(pokemon => {
             })
             .call(sel => brancherInfobulle(sel, infobulle, d => `
                 <div class="titre-infobulle">${libelleGen(d.gen)}</div>
-                <div class="infobulle-valeur">${stat} · moyenne : ${decimal(d.moyenne)}</div>
-                <div class="infobulle-ligne"><span>Médiane</span><strong>${arrondi(d.mediane)}</strong></div>
-                <div class="infobulle-ligne"><span>1<sup>er</sup> – 3<sup>e</sup> quartile</span><strong>${arrondi(d.q1)} – ${arrondi(d.q3)}</strong></div>
-                <div class="infobulle-ligne"><span>Plus haut</span><strong>${echapper(d.max.nom)} (${d.max[stat]})</strong></div>
-                <div class="infobulle-ligne"><span>Plus bas</span><strong>${echapper(d.min.nom)} (${d.min[stat]})</strong></div>
+                <div class="infobulle-valeur">${libelleStat(stat)} · moyenne : ${decimal(d.moyenne)}</div>
+                ${ligneInfo("Médiane", arrondi(d.mediane))}
+                ${ligneInfo("1<sup>er</sup> – 3<sup>e</sup> quartile", `${arrondi(d.q1)} – ${arrondi(d.q3)}`)}
+                ${ligneInfo("Plus haut", `${echapper(d.max.nom)} (${d.max[stat]})`)}
+                ${ligneInfo("Plus bas", `${echapper(d.min.nom)} (${d.min[stat]})`)}
                 <div class="infobulle-note">${d.n} Pokémon${avecLegendaires ? "" : ", sans les légendaires"}</div>`));
-
-        dessinerTableau(liste, stat, t);
     }
 
+    // Graphique 2 : écart de chaque génération à la moyenne globale, pour les 7 statistiques
     function dessinerTableau(liste, statChoisie, t) {
         const globales = Object.fromEntries(TOUTES_STATS.map(s => [s, d3.mean(liste, d => d[s])]));
         const cellules = generations.flatMap(gen => {

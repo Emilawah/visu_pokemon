@@ -3,7 +3,8 @@
 // =====================================================================
 import {
     NOMS_TYPES, NOMS_GEN, couleurType, urlIcone, imgIcone, echapper,
-    chargerPokemon, afficherErreur, creerInfobulle, brancherInfobulle, remplirGenerations
+    chargerPokemon, afficherErreur, creerInfobulle, brancherInfobulle, remplirGenerations,
+    masquerSiErreur, listeGenerations, creerTransitions
 } from "./commun.js";
 
 // ---------- Paramètres ----------
@@ -41,7 +42,7 @@ gIcones.selectAll("image").data(NOMS_TYPES).join("image")
     .attr("width", TAILLE_ICONE).attr("height", TAILLE_ICONE)
     .attr("x", d => xy(angle(d), RAYON + 28)[0] - TAILLE_ICONE / 2)
     .attr("y", d => xy(angle(d), RAYON + 28)[1] - TAILLE_ICONE / 2)
-    .on("error", function () { d3.select(this).attr("display", "none"); })
+    .call(masquerSiErreur)
     .append("title").text(d => d);
 
 gLabels.selectAll("text").data(NOMS_TYPES).join("text")
@@ -86,17 +87,15 @@ function contenuInfobulle(d) {
 
 // ---------- Rendu ----------
 chargerPokemon().then(donnees => {
-    const generations = [...new Set(donnees.map(d => d.generation))].sort((a, b) => a - b);
-    remplirGenerations("#select-gen", generations);
+    remplirGenerations("#select-gen", listeGenerations(donnees));
 
     const parGen = gen => gen === "tout" ? donnees : donnees.filter(d => d.generation === +gen);
-    let premierRendu = true;
+    const transition = creerTransitions(700);
 
     function dessiner() {
         const gen = d3.select("#select-gen").property("value");
         const mode = d3.select("#select-types").property("value");
-        const t = d3.transition().duration(premierRendu ? 0 : 700).ease(d3.easeCubicInOut);
-        premierRendu = false;
+        const t = transition();
 
         const liste = parGen(gen);
         const valeurs = calculer(liste, mode);
