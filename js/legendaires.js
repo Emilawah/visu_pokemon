@@ -7,48 +7,48 @@ import {
 
 const infobulle = creerInfobulle();
 
-// Configuration des dimensions
-const margin = { top: 30, right: 20, bottom: 64, left: 50 };
-const width = 800 - margin.left - margin.right;
-const height = 400 - margin.top - margin.bottom;
+// Dimensions du graphique (en unités du viewBox)
+const marge = { haut: 30, droite: 20, bas: 64, gauche: 50 };
+const largeur = 800 - marge.gauche - marge.droite;
+const hauteur = 400 - marge.haut - marge.bas;
 
 const racine = d3.select("#chart-container")
     .append("svg")
-    .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+    .attr("viewBox", `0 0 ${largeur + marge.gauche + marge.droite} ${hauteur + marge.haut + marge.bas}`)
     .attr("role", "group")
     .attr("aria-label", "Nombre de Pokémon légendaires par génération");
 const svg = racine.append("g")
-    .attr("transform", `translate(${margin.left},${margin.top})`);
+    .attr("transform", `translate(${marge.gauche},${marge.haut})`);
 
 chargerPokemon().then(pokemon => {
 
     // 1. Regrouper par génération (les formes alternatives sont déjà retirées)
-    const plotData = d3.groups(pokemon, d => d.generation)
+    const parGeneration = d3.groups(pokemon, d => d.generation)
         .map(([gen, liste]) => {
             const legendaires = liste.filter(d => d.legendaire);
-            return { gen, total: liste.length, legendaries: legendaires.length, names: legendaires.map(d => d.nom) };
+            return { gen, total: liste.length, nbLegendaires: legendaires.length, noms: legendaires.map(d => d.nom) };
         })
         .sort((a, b) => a.gen - b.gen);
 
     // 2. Échelles
     const x = d3.scaleBand()
-        .domain(plotData.map(d => d.gen))
-        .range([0, width])
+        .domain(parGeneration.map(d => d.gen))
+        .range([0, largeur])
         .padding(0.3);
 
     const y = d3.scaleLinear()
-        .domain([0, d3.max(plotData, d => d.legendaries)])
+        .domain([0, d3.max(parGeneration, d => d.nbLegendaires)])
         .nice()
-        .range([height, 0]);
+        .range([hauteur, 0]);
 
     // 3. Grille, puis axes
     svg.append("g")
         .attr("class", "grille")
-        .call(d3.axisLeft(y).tickSize(-width).tickFormat("").ticks(5));
+        .call(d3.axisLeft(y).tickSize(-largeur).tickFormat("").ticks(5));
 
     svg.append("g")
         .attr("class", "axe-graphique")
-        .attr("transform", `translate(0,${height})`)
+        .attr("transform", `translate(0,${hauteur})`)
         .call(d3.axisBottom(x).tickSizeOuter(0))
         .attr("font-size", "14px")
         .call(a => a.selectAll(".tick text").attr("y", 12).attr("font-weight", 700))
@@ -59,8 +59,8 @@ chargerPokemon().then(pokemon => {
     svg.append("text")
         .attr("class", "axe-titre")
         .attr("text-anchor", "middle")
-        .attr("x", width / 2)
-        .attr("y", height + margin.bottom - 4)
+        .attr("x", largeur / 2)
+        .attr("y", hauteur + marge.bas - 4)
         .text("Génération");
 
     svg.append("g")
@@ -70,35 +70,35 @@ chargerPokemon().then(pokemon => {
 
     // 4. Barres (couleurs gérées par legendaires.css)
     const barres = svg.selectAll(".bar")
-        .data(plotData)
+        .data(parGeneration)
         .join("rect")
         .attr("class", "bar")
         .attr("x", d => x(d.gen))
         .attr("width", x.bandwidth())
         .attr("rx", 8)
-        .attr("y", height)
+        .attr("y", hauteur)
         .attr("height", 0)
         .call(sel => brancherInfobulle(sel, infobulle, d => `
             <div class="titre-infobulle">Génération ${d.gen} – ${NOMS_GEN[d.gen]}</div>
-            <div class="infobulle-valeur">${d.legendaries} légendaire${d.legendaries > 1 ? "s" : ""}</div>
+            <div class="infobulle-valeur">${d.nbLegendaires} légendaire${d.nbLegendaires > 1 ? "s" : ""}</div>
             <div>sur ${d.total} Pokémon au total</div>
-            <div class="infobulle-note">Proportion : ${decimal(d.legendaries / d.total * 100)} %</div>`))
-        .call(sel => rendreActivable(sel, choisir, d => `Génération ${d.gen} : ${d.legendaries} légendaires`))
+            <div class="infobulle-note">Proportion : ${decimal(d.nbLegendaires / d.total * 100)} %</div>`))
+        .call(sel => rendreActivable(sel, choisir, d => `Génération ${d.gen} : ${d.nbLegendaires} légendaires`))
         .on("click", choisir);
 
     barres.transition().duration(700).delay((d, i) => i * 60).ease(d3.easeCubicOut)
-        .attr("y", d => y(d.legendaries))
-        .attr("height", d => height - y(d.legendaries));
+        .attr("y", d => y(d.nbLegendaires))
+        .attr("height", d => hauteur - y(d.nbLegendaires));
 
     // Valeur au-dessus de chaque barre
     svg.selectAll(".valeur-barre")
-        .data(plotData)
+        .data(parGeneration)
         .join("text")
         .attr("class", "valeur-barre")
         .attr("x", d => x(d.gen) + x.bandwidth() / 2)
-        .attr("y", d => y(d.legendaries) - 8)
+        .attr("y", d => y(d.nbLegendaires) - 8)
         .attr("text-anchor", "middle")
-        .text(d => d.legendaries);
+        .text(d => d.nbLegendaires);
 
     // 5. Clic : mettre en évidence la barre, afficher les noms
     function choisir(event, d) {
@@ -108,14 +108,14 @@ chargerPokemon().then(pokemon => {
         const zone = document.getElementById("legendary-details");
         zone.hidden = false;
         document.getElementById("details-title").innerHTML =
-            `Légendaires de la génération ${d.gen} – ${NOMS_GEN[d.gen]} <span>(${d.legendaries} au total)</span>`;
+            `Légendaires de la génération ${d.gen} – ${NOMS_GEN[d.gen]} <span>(${d.nbLegendaires} au total)</span>`;
 
         const grille = d3.select("#details-grid");
-        if (d.names.length === 0) {
+        if (d.noms.length === 0) {
             grille.html("<p class='vide'>Aucun Pokémon légendaire dans cette génération.</p>");
         } else {
             grille.html("").selectAll("div")
-                .data(d.names)
+                .data(d.noms)
                 .join("div")
                 .attr("class", "badge-nom")
                 .text(nom => nom);

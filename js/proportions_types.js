@@ -5,7 +5,8 @@
 // =====================================================================
 import {
     NOMS_TYPES, couleurType, urlIcone, imgIcone, echapper, nombre, decimal, libelleGen,
-    chargerPokemon, afficherErreur, creerInfobulle, brancherInfobulle, rendreActivable, remplirGenerations
+    chargerPokemon, afficherErreur, creerInfobulle, brancherInfobulle, rendreActivable, remplirGenerations,
+    masquerSiErreur, listeGenerations, creerTransitions
 } from "./commun.js";
 
 const infobulle = creerInfobulle();
@@ -50,14 +51,14 @@ gEnteteM.selectAll("image.col").data(NOMS_TYPES).join("image")
     .attr("href", urlIcone)
     .attr("x", d => M.gauche + xM(d) + 4).attr("y", M.haut - M.case + 2)
     .attr("width", M.case - 8).attr("height", M.case - 8)
-    .on("error", function () { d3.select(this).attr("display", "none"); })
+    .call(masquerSiErreur)
     .append("title").text(d => d);
 const lignesEntete = gEnteteM.selectAll("g.ligne-entete").data(NOMS_TYPES).join("g")
     .attr("class", "ligne-entete")
     .attr("transform", d => `translate(0,${M.haut + xM(d)})`);
 lignesEntete.append("image")
     .attr("href", urlIcone).attr("x", 0).attr("y", 5).attr("width", M.case - 10).attr("height", M.case - 10)
-    .on("error", function () { d3.select(this).attr("display", "none"); });
+    .call(masquerSiErreur);
 lignesEntete.append("text")
     .attr("x", M.case - 4).attr("y", M.case / 2).attr("dominant-baseline", "central")
     .attr("class", "nom-type").text(d => d);
@@ -91,16 +92,14 @@ const exemples = liste => liste.length
 // Rendu
 // ---------------------------------------------------------------------
 chargerPokemon().then(pokemon => {
-    const generations = [...new Set(pokemon.map(d => d.generation))].sort((a, b) => a - b);
-    remplirGenerations("#select-gen", generations);
-    let premierRendu = true;
+    remplirGenerations("#select-gen", listeGenerations(pokemon));
+    const transition = creerTransitions(600);
 
     function dessiner() {
         const gen = d3.select("#select-gen").property("value");
         const liste = gen === "tout" ? pokemon : pokemon.filter(d => d.generation === +gen);
         const n = liste.length;
-        const t = d3.transition().duration(premierRendu ? 0 : 600).ease(d3.easeCubicInOut);
-        premierRendu = false;
+        const t = transition();
 
         // ----- Comptages -----
         const parType = NOMS_TYPES.map(type => {
@@ -109,9 +108,14 @@ chargerPokemon().then(pokemon => {
             return { type, unique, double, total: unique.length + double.length };
         }).sort((a, b) => b.total - a.total || NOMS_TYPES.indexOf(a.type) - NOMS_TYPES.indexOf(b.type));
 
-        // Paires non ordonnées : clé = les deux types dans l'ordre de NOMS_TYPES
+        // Plante/Poison et Poison/Plante doivent tomber dans la même case.
+        // On écrit donc toujours la paire "ligne|colonne" avec la ligne = le type le plus loin
+        // dans NOMS_TYPES : on n'utilise que le triangle sous la diagonale.
+        // Un Pokémon à type unique va sur la diagonale (Feu|Feu).
         const cle = (a, b) => NOMS_TYPES.indexOf(a) >= NOMS_TYPES.indexOf(b) ? `${a}|${b}` : `${b}|${a}`;
         const parPaire = d3.group(liste, d => cle(d.type1, d.type2 ?? d.type1));
+
+        // Une case par paire (ligne, colonne) avec colonne <= ligne
         const cases = [];
         NOMS_TYPES.forEach((ligne, i) => NOMS_TYPES.slice(0, i + 1).forEach(col => {
             const membres = parPaire.get(`${ligne}|${col}`) ?? [];
@@ -158,7 +162,7 @@ chargerPokemon().then(pokemon => {
                 .attr("y", -3).attr("height", y.bandwidth() + 6).attr("rx", 6);
             g.append("image").attr("href", d => urlIcone(d.type)).attr("x", 4)
                 .attr("y", y.bandwidth() / 2 - 11).attr("width", 22).attr("height", 22)
-                .on("error", function () { d3.select(this).attr("display", "none"); });
+                .call(masquerSiErreur);
             g.append("text").attr("class", "nom-type").attr("x", 32).attr("y", y.bandwidth() / 2)
                 .attr("dominant-baseline", "central")
                 .attr("fill", d => d3.color(couleurType(d.type)).darker(0.9)).text(d => d.type);
@@ -214,6 +218,8 @@ chargerPokemon().then(pokemon => {
             return g;
         });
 
+        // Une case peut devenir vide en changeant de génération : on retire d'abord le clic
+        // et le clavier de TOUTES les cases, puis on les remet seulement sur les cases non vides.
         cellules.classed("vide", c => c.n === 0)
             .attr("tabindex", null).attr("role", null).attr("aria-label", null)
             .on("click", null).on("keydown.activable", null)
@@ -242,13 +248,18 @@ chargerPokemon().then(pokemon => {
             .attr("fill", encre)
             .text(c => c.n || "");
 
-        // Légende de la matrice
+        // Légende de la matrice (la case d'exemple de la diagonale prend la couleur du type Feu)
         const degrade = d3.range(0, 1.01, 0.1).map(v => echelleCouleur(v * v * maxCombo)).join(",");
+        const fondExemple = d3.interpolateRgb("#ffffff", couleurType("Feu"))(0.6);
+        const bordExemple = d3.color(couleurType("Feu")).darker(0.4);
         d3.select("#legende-matrice").html(`
             <span>0</span>
             <span class="degrade" style="background:linear-gradient(to right, ${degrade})"></span>
             <span>${maxCombo} Pokémon</span>
-            <span class="legende-diag"><i class="pastille" style="background:${d3.interpolateRgb("#ffffff", couleurType("Feu"))(0.6)};border:1.5px solid ${d3.color(couleurType("Feu")).darker(0.4)}"></i>diagonale : type unique (couleur du type)</span>`);
+            <span class="legende-diag">
+                <i class="pastille" style="background:${fondExemple};border:1.5px solid ${bordExemple}"></i>
+                diagonale : type unique (couleur du type)
+            </span>`);
     }
 
     // Surligne la ligne et la colonne d'une case
